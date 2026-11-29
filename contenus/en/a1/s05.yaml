@@ -41,10 +41,12 @@ etapes:
           piege: >-
             The average (3.25%) means nothing here. When the curve slopes up, the forward rate lies above both spot rates.
 
-  - titre: "The intuition on video"
+  - titre: "The session video"
     texte: >-
-      This topic does not have its Actu-Basics video yet. It will show, with a see-saw, why bond prices and
-      interest rates always move in opposite directions.
+      The whole session in one 10-minute Actu-Basics video, in 6 chapters: the price of a bond, premium, par and
+      discount, the yield curve, forward rates, our running case: the promise made to Léa, exercise. Running
+      example: Léa, a client of Actu-Basics Insurance, a fictional insurer. Watch it in full before the recap, or
+      chapter by chapter when you revise.
 
   - titre: "The recap"
     blocs:

@@ -246,10 +246,12 @@ etapes:
           piege: >-
             If $g \ge i$, the sum diverges: the formula no longer makes sense. It is the Gordon growth model used by financial analysts.
 
-  - titre: "The intuition on video"
+  - titre: "The session video"
     texte: >-
-      This topic does not have its Actu-Basics video yet. It will show why an income without end has a finite price,
-      and how a small yearly growth changes that price a lot.
+      The whole session in one 12-minute Actu-Basics video, in 6 chapters: the accumulated value of an annuity,
+      perpetuities, increasing and decreasing annuities, indexed annuities, our running case: Léa indexes her
+      premium, exercise. Running example: Léa, a client of Actu-Basics Insurance, a fictional insurer. Watch it in
+      full before the recap, or chapter by chapter when you revise.
 
   - titre: "The recap"
     blocs:

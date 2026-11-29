@@ -523,12 +523,14 @@ def test_video_media_requires_existing_files_for_both_languages():
     assert sum("doit être un chemin" in error for error in errors) == 2
 
 
-def test_a1_s01_video_files_are_on_the_site():
-    session = yaml.safe_load((validation.CONTENT_DIR / "a1" / "s01.yaml").read_text(encoding="utf-8"))
-    media = next(step["media"] for step in session["etapes"] if step["type"] == "video")
-    for langue in ("fr", "en"):
-        assert (validation.ASSETS_DIR / media[langue]["src"]).is_file()
-        assert (validation.ASSETS_DIR / media[langue]["sous_titres"]).is_file()
+def test_a1_session_videos_are_on_youtube_in_both_languages():
+    """A1.01 to A1.05: the session video is the unlisted YouTube one (JG, 29/11/2026), in French and English."""
+    for numero in range(1, 6):
+        session = yaml.safe_load((validation.CONTENT_DIR / "a1" / f"s0{numero}.yaml").read_text(encoding="utf-8"))
+        langues = {video["langue"] for video in session["actu_basics"]["videos"]}
+        assert langues == {"fr", "en"}, numero
+        etape = next(step for step in session["etapes"] if step["type"] == "video")
+        assert "media" not in etape, numero
 
 
 def test_published_videos_need_a_youtube_id_a_language_and_a_title():

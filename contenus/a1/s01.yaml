@@ -9,9 +9,12 @@ taux: 0.025
 
 actu_basics:
   episode: "A1 · Financial mathematics"
-  statut: "sur le site"
+  statut: "en ligne (YouTube, non répertoriée)"
   accroche_fr: "Pourquoi 1 € demain vaut moins que 1 € aujourd'hui ?"
   accroche_en: "Why is one euro tomorrow worth less than one euro today?"
+  videos:
+    - {id: "lv52SDEKx00", langue: fr, titre: "Intérêt simple, intérêt composé et annuités : la valeur du temps", duree: "15:14"}
+    - {id: "l6Y2dwFY34w", langue: en, titre: "Simple interest, compound interest and annuities: the value of time", duree: "15:01"}
 
 fiche:
   statut: prete
@@ -289,17 +292,10 @@ etapes:
     titre: "La vidéo de la séance"
     minutes: 15
     texte: >-
-      Toute la séance en une vidéo Actu-Basics, en 7 chapitres : taux d'intérêt et intérêt simple, intérêt composé,
-      actualisation, taux d'escompte, taux équivalents, annuités certaines, puis un exercice corrigé. Elle s'appuie
-      sur des faits réels (Livret A, bons du Trésor américain, TAEG, jackpot Powerball de 2023). Regarde-la en
-      entier avant le rappel, ou par chapitre si tu révises.
-    media:
-      fr:
-        src: "videos/a1-s01-interet-et-annuites-fr.mp4"
-        sous_titres: "videos/a1-s01-interet-et-annuites-fr.vtt"
-      en:
-        src: "videos/a1-s01-interest-and-annuities-en.mp4"
-        sous_titres: "videos/a1-s01-interest-and-annuities-en.vtt"
+      Toute la séance en une vidéo Actu-Basics de 15 minutes, en 7 chapitres : le taux d'intérêt et l'intérêt
+      simple, l'intérêt composé, l'actualisation : remonter le temps, le taux d'escompte : l'intérêt payé d'avance,
+      les taux équivalents, les annuités certaines, exercice. Le fil rouge : Léa, cliente d'Actu-Basics Insurance,
+      un assureur fictif. Regarde-la en entier avant le rappel, ou par chapitre si tu révises.
 
   - type: rappel
     titre: "Le rappel"

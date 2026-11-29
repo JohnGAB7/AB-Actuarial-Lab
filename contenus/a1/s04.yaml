@@ -9,9 +9,12 @@ taux: 0.06
 
 actu_basics:
   episode: "A1 · Financial mathematics"
-  statut: "à proposer"
+  statut: "en ligne (YouTube, non répertoriée)"
   accroche_fr: "Dans un paiement de crédit, quelle part rembourse réellement le capital ?"
   accroche_en: "In each loan payment, how much actually repays the principal?"
+  videos:
+    - {id: "1bMCOlEm4-Y", langue: fr, titre: "Prêts et amortissement : dans une mensualité, combien rembourse vraiment ?", duree: "10:57"}
+    - {id: "RnoI8wPN8LA", langue: en, titre: "Loans and amortization: in a loan payment, how much really repays?", duree: "10:56"}
 
 fiche:
   statut: brouillon
@@ -352,11 +355,13 @@ etapes:
             La valeur actuelle nette dépend du taux choisi ; le taux de rendement interne est le seul taux qui la rend nulle.
 
   - type: video
-    titre: "L'intuition en vidéo"
-    minutes: 3
+    titre: "La vidéo de la séance"
+    minutes: 11
     texte: >-
-      Ce thème n'a pas encore sa vidéo Actu-Basics. Elle suivra une mensualité de crédit année après année,
-      pour voir la part d'intérêt fondre et la part de capital grandir.
+      Toute la séance en une vidéo Actu-Basics de 10 minutes, en 6 chapitres : l'annuité constante d'un prêt, le
+      tableau d'amortissement, le solde restant dû, de deux façons, le taux de rendement interne, le fil rouge : la
+      valeur du contrat de Léa à 40 ans, exercice. Léa est une cliente fictive d'Actu-Basics Insurance, un assureur
+      fictif. Regarde-la en entier avant le rappel, ou par chapitre si tu révises.
 
   - type: rappel
     titre: "Le rappel"

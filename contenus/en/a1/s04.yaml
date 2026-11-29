@@ -291,10 +291,12 @@ etapes:
           piege: >-
             The net present value depends on the chosen rate; the internal rate of return is the one rate that makes it zero.
 
-  - titre: "The intuition on video"
+  - titre: "The session video"
     texte: >-
-      This topic does not have its Actu-Basics video yet. It will follow a loan payment year after year,
-      to watch the interest share melt away and the capital share grow.
+      The whole session in one 10-minute Actu-Basics video, in 6 chapters: the level payment of a loan, the
+      amortization schedule, the outstanding balance, two ways, the internal rate of return, our running case: the
+      value of Léa's contract at 40, exercise. Running example: Léa, a client of Actu-Basics Insurance, a fictional
+      insurer. Watch it in full before the recap, or chapter by chapter when you revise.
 
   - titre: "The recap"
     blocs:
