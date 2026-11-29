@@ -9,9 +9,12 @@ taux: 0.05
 
 actu_basics:
   episode: "A1 · Financial mathematics"
-  statut: "à proposer"
+  statut: "en ligne (YouTube, non répertoriée)"
   accroche_fr: "Combien vaut une rente qui ne s'arrête jamais ?"
   accroche_en: "What is an income that never stops worth?"
+  videos:
+    - {id: "2F-Hc5_4BWg", langue: fr, titre: "Perpétuités et annuités variables : combien vaut une rente qui ne s'arrête jamais ?", duree: "12:15"}
+    - {id: "WAf9u_3lWTA", langue: en, titre: "Perpetuities and varying annuities: what is an annuity that never stops worth?", duree: "12:09"}
 
 fiche:
   statut: prete
@@ -289,11 +292,13 @@ etapes:
             Si $g \ge i$, la somme diverge : la formule n'a plus de sens. C'est la formule de Gordon-Shapiro des analystes financiers.
 
   - type: video
-    titre: "L'intuition en vidéo"
-    minutes: 3
+    titre: "La vidéo de la séance"
+    minutes: 12
     texte: >-
-      Ce thème n'a pas encore sa vidéo Actu-Basics. Elle montrera pourquoi une rente sans fin a un prix fini,
-      et comment une petite croissance annuelle change beaucoup ce prix.
+      Toute la séance en une vidéo Actu-Basics de 12 minutes, en 6 chapitres : la valeur accumulée d'une annuité,
+      les perpétuités, les annuités croissantes et décroissantes, les annuités indexées, le fil rouge : Léa indexe
+      sa prime, exercice. Léa est une cliente fictive d'Actu-Basics Insurance, un assureur fictif. Regarde-la en
+      entier avant le rappel, ou par chapitre si tu révises.
 
   - type: rappel
     titre: "Le rappel"

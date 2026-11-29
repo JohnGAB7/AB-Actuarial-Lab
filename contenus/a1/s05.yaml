@@ -9,9 +9,12 @@ taux: 0.04
 
 actu_basics:
   episode: "A1 · Financial mathematics"
-  statut: "à proposer"
+  statut: "en ligne (YouTube, non répertoriée)"
   accroche_fr: "Pourquoi le prix d'une obligation baisse quand les taux montent ?"
   accroche_en: "Why does a bond's price fall when rates rise?"
+  videos:
+    - {id: "YwZHuSKlGVc", langue: fr, titre: "Obligations et courbe des taux : pourquoi le prix baisse quand les taux montent ?", duree: "10:26"}
+    - {id: "qd5ev7cKIa8", langue: en, titre: "Bonds and the yield curve: why do prices fall when rates rise?", duree: "10:16"}
 
 etapes:
   - type: quiz
@@ -69,11 +72,13 @@ etapes:
             La moyenne (3,25 %) n'a pas de sens ici. Quand la courbe monte, le taux à terme est au-dessus des deux taux spot.
 
   - type: video
-    titre: "L'intuition en vidéo"
-    minutes: 3
+    titre: "La vidéo de la séance"
+    minutes: 10
     texte: >-
-      Ce thème n'a pas encore sa vidéo Actu-Basics. Elle montrera, sur une balançoire, pourquoi le prix d'une
-      obligation et les taux d'intérêt bougent toujours en sens contraire.
+      Toute la séance en une vidéo Actu-Basics de 10 minutes, en 6 chapitres : le prix d'une obligation, prime, pair
+      et décote, la courbe des taux, les taux à terme, le fil rouge : la promesse faite à Léa, exercice. Léa est une
+      cliente fictive d'Actu-Basics Insurance, un assureur fictif. Regarde-la en entier avant le rappel, ou par
+      chapitre si tu révises.
 
   - type: rappel
     titre: "Le rappel"

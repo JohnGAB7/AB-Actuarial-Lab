@@ -289,10 +289,12 @@ etapes:
           piege: >-
             $a^{(m)}_{\overline{n}|}$ pays 1 a year in total, not 1 a month. Receiving the money earlier in the year makes it slightly more valuable.
 
-  - titre: "The intuition on video"
+  - titre: "The session video"
     texte: >-
-      This topic does not have its Actu-Basics video yet. It will show why a loan quoted at 6% a year,
-      repaid monthly, actually costs a little more than 6%.
+      The whole session in one 14-minute Actu-Basics video, in 6 chapters: nominal rate and effective rate, the
+      nominal rate of discount, in the limit: the force of interest and the number e, annuities paid every month,
+      our running case: Léa's contract, exercise. Running example: Léa, a client of Actu-Basics Insurance, a
+      fictional insurer. Watch it in full before the recap, or chapter by chapter when you revise.
 
   - titre: "The recap"
     blocs:

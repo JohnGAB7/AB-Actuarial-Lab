@@ -279,9 +279,12 @@ fiche:
 
 actu_basics:
   episode: "A1 · Financial mathematics"
-  statut: "à proposer"
+  statut: "en ligne (YouTube, non répertoriée)"
   accroche_fr: "6 % par an, payés chaque mois : est-ce vraiment 6 % ?"
   accroche_en: "6% a year, paid monthly: is it really 6%?"
+  videos:
+    - {id: "idej8YWN78o", langue: fr, titre: "Taux nominaux et paiements mensuels : 6 % par an, est-ce vraiment 6 % ?", duree: "14:56"}
+    - {id: "j0vU4c8tbwI", langue: en, titre: "Nominal rates and monthly payments: 6% a year, is it really 6%?", duree: "14:28"}
 
 etapes:
   - type: quiz
@@ -339,11 +342,13 @@ etapes:
             $a^{(m)}_{\overline{n}|}$ verse 1 par an au total, pas 1 par mois. Recevoir l'argent plus tôt dans l'année le rend un peu plus précieux.
 
   - type: video
-    titre: "L'intuition en vidéo"
-    minutes: 3
+    titre: "La vidéo de la séance"
+    minutes: 15
     texte: >-
-      Ce thème n'a pas encore sa vidéo Actu-Basics. Elle montrera pourquoi un crédit affiché à 6 % par an,
-      remboursé chaque mois, coûte en réalité un peu plus de 6 %.
+      Toute la séance en une vidéo Actu-Basics de 14 minutes, en 6 chapitres : taux nominal et taux effectif, le
+      taux d'escompte nominal, à la limite : le taux continu et le nombre e, les annuités payées chaque mois, le fil
+      rouge : le contrat de Léa, exercice. Léa est une cliente fictive d'Actu-Basics Insurance, un assureur fictif.
+      Regarde-la en entier avant le rappel, ou par chapitre si tu révises.
 
   - type: rappel
     titre: "Le rappel"
