@@ -2,6 +2,8 @@
 (function () {
   "use strict";
   if (!window.renderMathInElement) return;
+  // Session pages render their own steps and reference sheet (seance.js, fiche.js); a second pass would wrap math twice.
+  if (document.getElementById("seance")) return;
 
   const EXCLUDED = "code, pre, script, style, kbd, .katex, .math-rendered, .math-notation-source";
   const BARE_EQUATION = /(?<![\p{L}\d_])(?:[A-Za-zδΔ][\p{L}\d_{}]*|\d+(?:[.,]\d+)?)(?:\s*(?:=|<|>|≤|≥|≈|≠|\+|−|×|÷|\/|\^|\\cdot|\\times)\s*(?:[A-Za-zδΔ][\p{L}\d_{}]*|\d+(?:[.,]\d+)?|\([^)]*\)))+/gu;

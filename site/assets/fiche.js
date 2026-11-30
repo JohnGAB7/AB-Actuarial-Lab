@@ -66,11 +66,44 @@
     return node;
   };
       // Auto-wrap equation-like fragments in all ordinary text nodes, across every content component.
-  const BARE_MATH = /(?<![\p{L}\d_])(?:[A-Za-zδΔ][\p{L}\d_{}]*|\d+(?:[.,]\d+)?)(?:\s*(?:=|<|>|≤|≥|≈|≠|\+|−|×|÷|\/|\^)\s*(?:[A-Za-zδΔ][\p{L}\d_{}]*|\d+(?:[.,]\d+)?|\([^)]*\)))+/gu;
+  // Equation-like notation in plain text (a_{n|}, e^{−d/θ}, I_k = iB_{k−1}, x ≈ 1,5) becomes inline math.
+  const SCRIPT = String.raw`[_^](?:\{(?:[^{}]|\{[^{}]*\})*\}|\((?:[^()]|\([^()]*\))*\)|[−-]?[\p{L}\d∞]+)`;
+  const GROUP = String.raw`(?:\((?:[^()]|\([^()]*\))*\)|\[[^\[\]]*\])`;
+  const NUMBER = String.raw`\d{1,3}(?:[   ]\d{3})+(?:[.,]\d+)?`;
+  const ATOM = String.raw`(?:${NUMBER}|[\p{L}\d∑Σ][\p{L}\d.,'′]*|${GROUP})(?:${SCRIPT}|${GROUP}|[²³ⁿ₊])*`;
+  const OP = String.raw`\s*(?:=|≈|≤|≥|<|>|≠|\+|−|×|÷|\/|·|→)\s*|-(?!\p{L}{3})`;
+  const RUN = new RegExp(String.raw`(?<![\p{L}\d_^{\\-])${ATOM}(?:(?:${OP})?${ATOM})*`, "gu");
+  const WORTH = /[=≈≤≥<>≠×]|[\p{L}\d)\]}][_^]/u;
+  const SPLIT = /(\$\$[\s\S]*?\$\$|\$[^$]*\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/g;
+
+  function scripts(m) {
+    // i^(m) is actuarial notation for i^{(m)}; (1+i)^(-1/m) is an exponent group.
+    return m.replace(/([_^])\((?:[^()]|\([^()]*\))*\)/g, (g, s) => {
+      const inner = g.slice(2, -1);
+      return /^[\p{L}\d]+$/u.test(inner) ? s + "{(" + inner + ")}" : s + "{" + inner + "}";
+    });
+  }
+  function toTex(m) {
+    return scripts(m)
+      .replace(/([_^])([−-]?[\p{L}\d]{2,})/gu, "$1{$2}")
+      .replace(/(?<![\\\p{L}])\p{L}{4,}/gu, (w) => "\\text{" + w + "}")
+      .replace(/(\d)[   ](?=\d{3}\b)/g, "$1\\,")
+      .replace(/(\d),(\d)/g, "$1{,}$2")
+      .replace(/ä/g, "\\ddot{a}")
+      .replace(/ⁿ/g, "^{n}").replace(/²/g, "^{2}").replace(/³/g, "^{3}").replace(/₊/g, "_{+}")
+      .replace(/→/g, "\\to ").replace(/·/g, "\\cdot ").replace(/Σ|∑/g, "\\sum ")
+      .replace(/€/g, "\\text{€}").replace(/\bln\b/g, "\\ln ").replace(/\bmin\b/g, "\\min").replace(/\bmax\b/g, "\\max");
+  }
   function inlineNotation(value) {
-    return String(value ?? "").split(/(\$\$[\s\S]*?\$\$|\$[^$]*\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/g).map((part,index) => {
+    return String(value ?? "").split(SPLIT).map((part, index) => {
       if (index % 2 === 1) return part;
-      return part.replace(BARE_MATH, (match) => "$" + match.trim() + "$");
+      return part.replace(RUN, (match) => {
+        const lead = match.match(/^\s*/)[0];
+        const trail = match.match(/[\s.,;:]*$/)[0];
+        const core = match.slice(lead.length, match.length - trail.length);
+        if (!WORTH.test(core) || /\b[A-Za-z]{2,}_[A-Za-z\d]{2,}|\b(?!min\(|max\(|exp\()[a-z]{3,}\(/.test(core) || /\p{L}{3,}-\p{L}|\p{L}-\p{L}{3,}/u.test(core)) return match;
+        return lead + "$" + toTex(core) + "$" + trail;
+      });
     }).join("");
   }
   function prepareMathText(root) {

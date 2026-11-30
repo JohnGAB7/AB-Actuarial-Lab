@@ -273,7 +273,7 @@ etapes:
           rappel: >-
             Le $I$ signifie « increasing » : le paiement de l'année $k$ vaut $k$. L'annuité décroissante $(Da)_{\overline{n}|}$ verse $n$, puis $n-1$, jusqu'à 1.
           formule: |-
-            $(Ia)_{\overline{n}|} = \sum_{k=1}^{n} k\,v^k = \frac{\ddot{a}_{\overline{n}|} - n\,v^n}{i}$
+            (Ia)_{\overline{n}|} = \sum_{k=1}^{n} k\,v^k = \frac{\ddot{a}_{\overline{n}|} - n\,v^n}{i}
           exemple: >-
             À 5 % sur 10 ans : $(Ia)_{\overline{10}|} = 39{,}3738$.
           piege: >-
