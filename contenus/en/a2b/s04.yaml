@@ -40,7 +40,7 @@ fiche:
           - formule: "\\text{2 df: } p\\text{-value}=e^{-\\chi^2/2},\\qquad \\chi^2_{2;\\,0{,}95}=5{,}99"
             explication: "Critical value and p-value with 2 degrees of freedom."
       - titre: "4. The Kolmogorov-Smirnov test"
-        contenu: "For continuous amounts, we compare the empirical distribution function with that of the fitted distribution. The largest gap is looked for just before and just after each sorted point. The 5% critical value is about 1.36 / √n, but it is too lenient when the parameters are estimated on the same data."
+        contenu: "For continuous amounts, we compare the empirical distribution function with that of the fitted distribution. The largest gap is looked for just before and just after each sorted point. The 5% critical value is about 1.36 / √n, but it is too lenient when the parameters are estimated on the same data. For a formal test after estimation, the critical value is calibrated differently: the Lilliefors test where it exists for the distribution, or a parametric bootstrap."
         formules:
           - explication: "Kolmogorov-Smirnov distance over the sorted points."
       - titre: "5. Comparing two distributions with the AIC"
@@ -98,14 +98,14 @@ fiche:
           - "The expected counts add up to 1,000."
           - "All expected counts exceed 5."
       - titre: "Kolmogorov-Smirnov and AIC on 8 claims"
-        enonce: "The 8 claims of session A2b.01 against the exponential with mean €1,881.25, then against the Pareto with known θ = €2,000 and α̂ = 1.6216."
+        enonce: "The 8 claims of session A2b.01 against the exponential with mean €1,881.25, then against a Pareto whose threshold θ = €2,000 is fixed in advance, not estimated, with α̂ = 1.6216."
         raisonnement:
           - "Just before €600, F_n = 0 and F(600) = 1 − e^(−600 / 1,881.25) = 0.2731: this is the largest gap, D = 0.2731."
-          - "Approximate critical value: 1.36 / √8 = 0.481, so we do not reject the exponential."
+          - "An indicative comparison, not a formal decision: the standard critical value 1.36 / √8 = 0.481 is not calibrated here, because θ is estimated on the same data."
           - "Exponential AIC: 2 × 1 − 2 × (−68.3175) = 138.64."
           - "Pareto AIC: ℓ = −69.8736, so 2 × 1 − 2 × (−69.8736) = 141.75."
-        resultat: "D = 0.2731 below the critical value; the AIC prefers the exponential, 138.64 against 141.75."
-        interpretation: "The exponential describes these 8 points better, but they say nothing about the tail: for reinsurance, the Pareto remains the prudent choice."
+        resultat: "D = 0.2731, below the standard critical value as an indication; the AIC prefers the exponential, 138.64 against 141.75, that is ΔAIC = 3.11."
+        interpretation: "A ΔAIC of 3.11 is a moderate preference, not proof: it must be completed by QQ plots, extreme quantiles and the business context. These 8 points say nothing about the tail: for reinsurance, the Pareto remains the prudent choice."
         controles:
           - "At the last point, €4,200, the gap is 0.1073, smaller than D."
           - "Both distributions have one estimated parameter: the AIC comes down to comparing log-likelihoods."
@@ -172,6 +172,7 @@ fiche:
           - "χ² = 2.6905, D = 0.2731 and AIC = 138.64."
         limites:
           - "Eight claims cannot judge the tail: the choice for reinsurance stays prudent."
+          - "D is a computed statistic; a formal decision on the exponential needs a critical value calibrated by parametric bootstrap, because θ is estimated."
   synthese_references:
     memo:
       - "A goodness-of-fit test can reject a distribution, never prove it."

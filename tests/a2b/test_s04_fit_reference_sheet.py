@@ -47,6 +47,7 @@ def test_a2b_s04_figures_reconcile():
     alpha = 8 / sum(log(1 + x / 2000) for x in CLAIMS)
     ll_par = sum(log(alpha) + alpha * log(2000) - (alpha + 1) * log(2000 + x) for x in CLAIMS)
     assert round(alpha, 4) == 1.6216 and round(ll_par, 4) == -69.8736 and round(2 - 2 * ll_par, 2) == 141.75
+    assert round((2 - 2 * ll_par) - (2 - 2 * ll_exp), 2) == 3.11
     assert round(2 * 1 + 240.8, 1) == 242.8 and round(2 * 2 + 237.8, 1) == 241.8
     c = 25 / 45 + 25 / 35
     assert round(25 / 45, 4) == 0.5556 and round(25 / 35, 4) == 0.7143

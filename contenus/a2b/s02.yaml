@@ -60,7 +60,7 @@ fiche:
           - formule: "I(\\theta)=-E[\\ell''(\\theta)],\\qquad \\operatorname{se}(\\hat{\\theta})\\approx\\frac{1}{\\sqrt{I(\\hat{\\theta})}}"
             explication: "Information de Fisher et erreur type."
           - formule: "\\text{Poisson : }\\operatorname{se}(\\hat{\\lambda})=\\sqrt{\\hat{\\lambda}/n},\\qquad \\text{Pareto : }\\operatorname{se}(\\hat{\\alpha})=\\hat{\\alpha}/\\sqrt{n}"
-            explication: "Deux erreurs types fermées."
+            explication: "Deux erreurs types fermées : approximations asymptotiques, à manier avec prudence quand n est petit."
       - titre: "5. La propriété d'invariance"
         contenu: "Le MLE d'une fonction du paramètre est cette fonction appliquée au MLE. On obtient ainsi sans nouveau calcul la probabilité de zéro sinistre, un quantile ou une prime pure. La fréquence observée d'années sans sinistre, elle, n'utilise pas le modèle."
         formules:
@@ -127,7 +127,7 @@ fiche:
         interpretation: "Mêmes données, et presque deux fois plus de gros sinistres avec la Pareto : la queue dépend surtout du choix de la loi."
         controles:
           - "La moyenne de la Pareto ajustée vaut 2 000 / 0,6216 = 3 218 €, bien au-dessus de x̄."
-          - "se(α̂) = 1,6216 / √8 = 0,5733 : la queue est mal connue avec 8 sinistres."
+          - "se(α̂) ≈ 1,6216 / √8 = 0,5733, approximation asymptotique peu fiable avec 8 sinistres : elle dit seulement que la queue est mal connue."
   exercices_corriges:
     exercices:
       - titre: "Fondamental — Poisson"

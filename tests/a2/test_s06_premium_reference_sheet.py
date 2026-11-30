@@ -47,3 +47,12 @@ def test_a2_s06_lab_code_runs():
     namespace = {}
     exec(compile(code, "a2_s06_reference_lab.py", "exec"), namespace)
     assert round(namespace["gross"], 2) == 124.61 and round(namespace["margin"], 2) == 15.58
+    layer = namespace["layer"]
+    assert abs(layer(0, float("inf")) - 2000) < 1e-9 and layer(500, 500) == 0
+    assert round(0.05 * layer(500, 10000), 2) == 77.21
+    for bad in ((-1, 100), (600, 500)):
+        try:
+            layer(*bad)
+        except ValueError:
+            continue
+        raise AssertionError("layer must reject " + str(bad))

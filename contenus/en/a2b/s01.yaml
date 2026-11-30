@@ -45,7 +45,7 @@ fiche:
         formules:
           - explication: "Standard error of the sample mean."
       - titre: "5. The method of moments"
-        contenu: "Write as many equations as there are parameters by equating the theoretical moments of the distribution with the sample moments, then solve. By convention, the sample variance there is divided by n, written σ̂²."
+        contenu: "Write as many equations as there are parameters by equating the theoretical moments of the distribution with the sample moments, then solve. By convention, the sample variance there is divided by n, written σ̂². This method-of-moments σ̂² is not the unbiased variance s²: the method of moments, maximum likelihood and unbiased estimators are not interchangeable."
         formules:
           - explication: "Exponential: one parameter, one equation."
           - explication: "Gamma: two parameters, two equations."

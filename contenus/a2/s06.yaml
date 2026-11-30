@@ -48,7 +48,7 @@ fiche:
           - formule: "(X-d)_+=\\max(X-d,\\,0)"
             explication: "Paiement de l'assureur avec une franchise d."
           - formule: "\\pi_d=E[N]\\,E\\big[(X-d)_+\\big]"
-            explication: "Prime pure avec franchise."
+            explication: "Prime pure avec franchise, quand la fréquence et la sévérité sont indépendantes et que la franchise s'applique à chaque sinistre."
           - formule: "\\min(X,u)"
             explication: "Paiement de l'assureur avec un plafond u."
       - titre: "3. Le cas exponentiel"
@@ -59,7 +59,7 @@ fiche:
           - formule: "E\\big[\\min(X,u)\\big]=\\theta\\,\\big(1-e^{-u/\\theta}\\big)"
             explication: "Paiement moyen par sinistre avec plafond."
           - formule: "E\\big[\\min(X,u)-\\min(X,d)\\big]=\\theta\\,\\big(e^{-d/\\theta}-e^{-u/\\theta}\\big)"
-            explication: "Paiement moyen d'une tranche entre d et u."
+            explication: "Paiement moyen d'une tranche entre d et u, avec 0 ≤ d ≤ u."
       - titre: "4. Taux d'élimination des sinistres"
         contenu: "Le taux d'élimination des sinistres (LER) mesure la part de la charge que la franchise retire à l'assureur. Il aide à choisir une franchise : on lit directement la baisse de prime pure qu'elle apporte."
         formules:
@@ -191,6 +191,15 @@ fiche:
             margin = gross - pure - expenses
             print(round(pure, 2), round(ler, 4), round(gross, 2), round(expenses, 2), round(margin, 2))
             assert abs(pure / gross - (1 - c) / (1 + eta)) < 1e-12
+
+            def layer(lo, hi):
+                """Mean payment per claim between a deductible lo and a limit hi."""
+                if not 0 <= lo <= hi:
+                    raise ValueError("need 0 <= d <= u")
+                return theta * (math.exp(-lo / theta) - math.exp(-hi / theta))
+
+            assert abs(layer(0, math.inf) - theta) < 1e-9  # no deductible, no limit: E[X]
+            assert layer(d, d) == 0  # an empty layer pays nothing
             ```
           - "Faire varier d, η et c, et observer la prime commerciale."
         sorties:

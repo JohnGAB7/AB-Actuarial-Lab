@@ -63,7 +63,7 @@ fiche:
           - formule: "\\operatorname{se}(\\bar{X})=\\frac{s}{\\sqrt{n}}"
             explication: "Erreur type de la moyenne empirique."
       - titre: "5. La méthode des moments"
-        contenu: "On écrit autant d'équations que de paramètres en égalant les moments théoriques de la loi aux moments de l'échantillon, puis on résout. Par convention, la variance de l'échantillon y est divisée par n, notée σ̂²."
+        contenu: "On écrit autant d'équations que de paramètres en égalant les moments théoriques de la loi aux moments de l'échantillon, puis on résout. Par convention, la variance de l'échantillon y est divisée par n, notée σ̂². Ce σ̂² des moments n'est pas la variance sans biais s² : méthode des moments, maximum de vraisemblance et estimateurs sans biais ne sont pas interchangeables."
         formules:
           - formule: "E[X]=\\theta\\;\\Rightarrow\\;\\hat{\\theta}=\\bar{x}"
             explication: "Exponentielle : un paramètre, une équation."

@@ -43,10 +43,12 @@ fiche:
           - formule: "P\\big(\\hat{\\theta}-z\\,\\operatorname{se}\\le\\theta\\le\\hat{\\theta}+z\\,\\operatorname{se}\\big)\\approx 1-\\alpha"
             explication: "La probabilité porte sur les bornes, qui sont aléatoires."
       - titre: "2. Intervalle pour une proportion"
-        contenu: "Une fréquence de sinistres par contrat est une proportion. Pour un grand portefeuille, p̂ suit à peu près une loi normale centrée sur p, d'erreur type √(p̂(1 − p̂)/n). La demi-largeur de l'intervalle est la marge d'erreur."
+        contenu: "Une fréquence de sinistres par contrat est une proportion. Pour un grand portefeuille, p̂ suit à peu près une loi normale centrée sur p, d'erreur type √(p̂(1 − p̂)/n). La demi-largeur de l'intervalle est la marge d'erreur. Cet intervalle de Wald est simple, mais il couvre mal pour un petit n ou un p̂ proche de 0 ou 1 : en pratique, on lui préfère l'intervalle de Wilson."
         formules:
           - formule: "\\hat{p}\\pm z\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}},\\qquad z_{95\\%}=1{,}96,\\quad z_{99\\%}=2{,}576"
             explication: "Approximation normale pour une proportion."
+          - formule: "\\frac{\\hat{p}+\\frac{z^2}{2n}\\pm z\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}+\\frac{z^2}{4n^2}}}{1+\\frac{z^2}{n}}"
+            explication: "En pratique : intervalle de Wilson, jamais hors de [0 ; 1] et mieux calibré pour un petit n."
       - titre: "3. Intervalle pour une moyenne"
         contenu: "Pour la moyenne des sinistres, l'erreur type s/√n utilise un écart-type estimé. Avec peu de données, ce doute supplémentaire se paie : on remplace 1,96 par le quantile de la loi de Student à n − 1 degrés de liberté, plus grand."
         formules:
@@ -58,7 +60,7 @@ fiche:
           - formule: "\\hat{\\lambda}\\pm 1{,}96\\sqrt{\\frac{\\hat{\\lambda}}{n}}"
             explication: "Intervalle de Wald pour Poisson."
       - titre: "5. Taille d'échantillon"
-        contenu: "On renverse la formule : on fixe la marge e voulue et on cherche n. Comme la marge décroît en 1/√n, diviser la marge par 2 demande 4 fois plus de contrats. On arrondit toujours au-dessus."
+        contenu: "On renverse la formule : on fixe la marge e voulue et on cherche n. Comme la marge décroît en 1/√n, diviser la marge par 2 demande 4 fois plus de contrats. On arrondit toujours au-dessus. La valeur de p est une hypothèse préalable ; si elle est inconnue, on prend p = 0,5, qui maximise p(1 − p) : il faut alors 9 604 contrats pour ±1 point."
         formules:
           - formule: "n\\ge\\frac{z^2\\,p(1-p)}{e^2}"
             explication: "Nombre de contrats pour une marge e."
@@ -113,6 +115,7 @@ fiche:
         controles:
           - "À 99 %, l'intervalle devient [4,63 % ; 7,37 %], 1,31 fois plus large."
           - "Pour ±0,5 point, il faudrait 8 667 contrats, environ 4 fois plus."
+          - "Wilson donne [5,04 % ; 7,13 %], très proche de Wald avec 2 000 contrats ; avec 2 sinistres sur 40 contrats, Wald donne [−1,75 % ; 11,75 %] et Wilson [1,38 % ; 16,50 %]."
       - titre: "Moyenne de 8 sinistres et fréquence de Poisson"
         enonce: "Les 8 sinistres de la séance A2b.01 ont x̄ = 1 881,25 € et s / √8 = 467,13 €. Donne l'intervalle à 95 % de la moyenne, puis celui de λ pour 25 sinistres en 10 ans."
         raisonnement:

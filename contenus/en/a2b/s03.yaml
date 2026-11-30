@@ -29,9 +29,10 @@ fiche:
         formules:
           - explication: "The probability is about the bounds, which are random."
       - titre: "2. Interval for a proportion"
-        contenu: "A claim frequency per policy is a proportion. For a large portfolio, p̂ is roughly normal, centred on p, with standard error √(p̂(1 − p̂)/n). The half-width of the interval is the margin of error."
+        contenu: "A claim frequency per policy is a proportion. For a large portfolio, p̂ is roughly normal, centred on p, with standard error √(p̂(1 − p̂)/n). The half-width of the interval is the margin of error. This Wald interval is simple, but its coverage is poor for a small n or a p̂ close to 0 or 1: in practice, the Wilson interval is preferred."
         formules:
           - explication: "Normal approximation for a proportion."
+          - explication: "In practice: the Wilson interval, never outside [0; 1] and better calibrated for a small n."
       - titre: "3. Interval for a mean"
         contenu: "For the mean claim, the standard error s/√n uses an estimated standard deviation. With few data, this extra doubt has a cost: 1.96 is replaced by the larger quantile of the t distribution with n − 1 degrees of freedom."
         formules:
@@ -41,7 +42,7 @@ fiche:
         formules:
           - explication: "Wald interval for the Poisson."
       - titre: "5. Sample size"
-        contenu: "We turn the formula around: we set the target margin e and solve for n. Since the margin decreases like 1/√n, dividing the margin by 2 takes 4 times as many policies. We always round up."
+        contenu: "We turn the formula around: we set the target margin e and solve for n. Since the margin decreases like 1/√n, dividing the margin by 2 takes 4 times as many policies. We always round up. The value of p is a prior assumption; if it is unknown, we take p = 0.5, which maximizes p(1 − p): 9,604 policies are then needed for ±1 point."
         formules:
           - explication: "Number of policies for a margin e."
       - titre: "6. Confidence level and width"
@@ -94,6 +95,7 @@ fiche:
         controles:
           - "At 99%, the interval becomes [4.63%; 7.37%], 1.31 times as wide."
           - "For ±0.5 point, 8,667 policies would be needed, about 4 times as many."
+          - "Wilson gives [5.04%; 7.13%], very close to Wald with 2,000 policies; with 2 claims on 40 policies, Wald gives [−1.75%; 11.75%] and Wilson [1.38%; 16.50%]."
       - titre: "Mean of 8 claims and Poisson frequency"
         enonce: "The 8 claims of session A2b.01 have x̄ = €1,881.25 and s / √8 = €467.13. Give the 95% interval for the mean, then the one for λ with 25 claims in 10 years."
         raisonnement:

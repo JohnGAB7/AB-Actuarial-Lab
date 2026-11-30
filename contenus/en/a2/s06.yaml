@@ -35,7 +35,7 @@ fiche:
           - formule: "(X-d)_+=\\max(X-d,\\,0)"
             explication: "Insurer's payment with a deductible d."
           - formule: "\\pi_d=E[N]\\,E\\big[(X-d)_+\\big]"
-            explication: "Pure premium with a deductible."
+            explication: "Pure premium with a deductible, when frequency and severity are independent and the deductible applies to each claim."
           - formule: "\\min(X,u)"
             explication: "Insurer's payment with a policy limit u."
       - titre: "3. The exponential case"
@@ -46,7 +46,7 @@ fiche:
           - formule: "E\\big[\\min(X,u)\\big]=\\theta\\,\\big(1-e^{-u/\\theta}\\big)"
             explication: "Mean payment per claim with a policy limit."
           - formule: "E\\big[\\min(X,u)-\\min(X,d)\\big]=\\theta\\,\\big(e^{-d/\\theta}-e^{-u/\\theta}\\big)"
-            explication: "Mean payment of a layer between d and u."
+            explication: "Mean payment of a layer between d and u, with 0 ≤ d ≤ u."
       - titre: "4. Loss elimination ratio"
         contenu: "The loss elimination ratio (LER) measures the share of the loss that the deductible takes off the insurer. It helps choose a deductible: it reads directly as the cut in pure premium."
         formules:
@@ -174,6 +174,15 @@ fiche:
             margin = gross - pure - expenses
             print(round(pure, 2), round(ler, 4), round(gross, 2), round(expenses, 2), round(margin, 2))
             assert abs(pure / gross - (1 - c) / (1 + eta)) < 1e-12
+
+            def layer(lo, hi):
+                """Mean payment per claim between a deductible lo and a limit hi."""
+                if not 0 <= lo <= hi:
+                    raise ValueError("need 0 <= d <= u")
+                return theta * (math.exp(-lo / theta) - math.exp(-hi / theta))
+
+            assert abs(layer(0, math.inf) - theta) < 1e-9  # no deductible, no limit: E[X]
+            assert layer(d, d) == 0  # an empty layer pays nothing
             ```
           - "Vary d, η and c, and watch the gross premium."
         sorties:

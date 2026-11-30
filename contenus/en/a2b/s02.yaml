@@ -43,7 +43,7 @@ fiche:
         formules:
           - explication: "Fisher information and standard error."
           - formule: "\\text{Poisson: }\\operatorname{se}(\\hat{\\lambda})=\\sqrt{\\hat{\\lambda}/n},\\qquad \\text{Pareto: }\\operatorname{se}(\\hat{\\alpha})=\\hat{\\alpha}/\\sqrt{n}"
-            explication: "Two closed-form standard errors."
+            explication: "Two closed-form standard errors: asymptotic approximations, to be used with care when n is small."
       - titre: "5. The invariance property"
         contenu: "The MLE of a function of the parameter is that function applied to the MLE. This gives the probability of no claim, a quantile or a pure premium without any new calculation. The observed share of claim-free years, on the other hand, does not use the model."
         formules:
@@ -108,7 +108,7 @@ fiche:
         interpretation: "Same data, and almost twice as many large claims with the Pareto: the tail depends mostly on the choice of distribution."
         controles:
           - "The mean of the fitted Pareto is 2,000 / 0.6216 = €3,218, well above x̄."
-          - "se(α̂) = 1.6216 / √8 = 0.5733: the tail is poorly known with 8 claims."
+          - "se(α̂) ≈ 1.6216 / √8 = 0.5733, an asymptotic approximation that is unreliable with 8 claims: it only says that the tail is poorly known."
   exercices_corriges:
     exercices:
       - titre: "Fundamental — Poisson"

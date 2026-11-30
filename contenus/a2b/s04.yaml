@@ -53,7 +53,7 @@ fiche:
           - formule: "\\text{2 ddl : } p\\text{-valeur}=e^{-\\chi^2/2},\\qquad \\chi^2_{2;\\,0{,}95}=5{,}99"
             explication: "Seuil et p-valeur à 2 degrés de liberté."
       - titre: "4. Le test de Kolmogorov-Smirnov"
-        contenu: "Pour des montants continus, on compare la fonction de répartition empirique à celle de la loi ajustée. L'écart maximal se cherche juste avant et juste après chaque point trié. Le seuil à 5 % vaut environ 1,36 / √n, mais il est trop indulgent quand les paramètres sont estimés sur les mêmes données."
+        contenu: "Pour des montants continus, on compare la fonction de répartition empirique à celle de la loi ajustée. L'écart maximal se cherche juste avant et juste après chaque point trié. Le seuil à 5 % vaut environ 1,36 / √n, mais il est trop indulgent quand les paramètres sont estimés sur les mêmes données. Pour un test formel après estimation, on calibre le seuil autrement : test de Lilliefors quand il existe pour la loi, ou bootstrap paramétrique."
         formules:
           - formule: "D=\\max_i\\Big(\\frac{i}{n}-F(x_{(i)}),\\;F(x_{(i)})-\\frac{i-1}{n}\\Big)"
             explication: "Distance de Kolmogorov-Smirnov sur les points triés."
@@ -114,14 +114,14 @@ fiche:
           - "Les effectifs attendus somment à 1 000."
           - "Tous les effectifs attendus dépassent 5."
       - titre: "Kolmogorov-Smirnov et AIC sur 8 sinistres"
-        enonce: "Les 8 sinistres de la séance A2b.01 face à l'exponentielle de moyenne 1 881,25 €, puis face à la Pareto à θ = 2 000 € connu et α̂ = 1,6216."
+        enonce: "Les 8 sinistres de la séance A2b.01 face à l'exponentielle de moyenne 1 881,25 €, puis face à une Pareto dont le seuil θ = 2 000 € est fixé a priori, non estimé, avec α̂ = 1,6216."
         raisonnement:
           - "Juste avant 600 €, F_n = 0 et F(600) = 1 − e^(−600 / 1 881,25) = 0,2731 : c'est l'écart maximal, D = 0,2731."
-          - "Seuil approché : 1,36 / √8 = 0,481, donc on ne rejette pas l'exponentielle."
+          - "Comparaison indicative, pas une décision formelle : le seuil standard 1,36 / √8 = 0,481 n'est pas calibré ici, car θ est estimé sur les mêmes données."
           - "AIC exponentielle : 2 × 1 − 2 × (−68,3175) = 138,64."
           - "AIC Pareto : ℓ = −69,8736, donc 2 × 1 − 2 × (−69,8736) = 141,75."
-        resultat: "D = 0,2731 sous le seuil ; l'AIC préfère l'exponentielle, 138,64 contre 141,75."
-        interpretation: "L'exponentielle décrit mieux ces 8 points, mais ils ne disent rien de la queue : pour la réassurance, la Pareto reste la prudence."
+        resultat: "D = 0,2731, sous le seuil standard à titre indicatif ; l'AIC préfère l'exponentielle, 138,64 contre 141,75, soit ΔAIC = 3,11."
+        interpretation: "Un ΔAIC de 3,11 est une préférence modérée, pas une preuve : il faut la compléter par les QQ-plots, les quantiles extrêmes et le contexte métier. Ces 8 points ne disent rien de la queue : pour la réassurance, la Pareto reste la prudence."
         controles:
           - "Au dernier point, 4 200 €, l'écart vaut 0,1073, plus petit que D."
           - "Les deux lois ont un seul paramètre estimé : l'AIC revient à comparer les log-vraisemblances."
@@ -192,6 +192,7 @@ fiche:
           - "χ² = 2,6905, D = 0,2731 et AIC = 138,64."
         limites:
           - "Huit sinistres ne permettent pas de juger la queue : le choix pour la réassurance reste prudent."
+          - "D est une statistique calculée ; la décision formelle sur l'exponentielle demande un seuil calibré par bootstrap paramétrique, car θ est estimé."
   synthese_references:
     memo:
       - "Un test d'adéquation peut rejeter une loi, jamais la prouver."

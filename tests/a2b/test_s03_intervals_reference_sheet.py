@@ -55,6 +55,23 @@ def test_a2b_s03_figures_reconcile():
     assert round(1.96 * s / sqrt(5), 2) == 2.80 and round(100 * (2.776445 / 1.96 - 1)) == 42
 
 
+def wilson(k, n, z=1.96):
+    p = k / n
+    den = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / den
+    half = z * sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
+    return centre - half, centre + half
+
+
+def test_a2b_s03_wilson_and_conservative_p():
+    assert tuple(round(b, 4) for b in wilson(120, 2000)) == (0.0504, 0.0713)
+    assert tuple(round(b, 4) for b in wilson(2, 40)) == (0.0138, 0.1650)
+    p = 2 / 40
+    wald = (p - 1.96 * sqrt(p * (1 - p) / 40), p + 1.96 * sqrt(p * (1 - p) / 40))
+    assert tuple(round(b, 4) for b in wald) == (-0.0175, 0.1175)
+    assert ceil(round(1.96**2 * 0.25 / 0.01**2, 6)) == 9604
+
+
 def test_a2b_s03_lab_code_runs():
     session = yaml.safe_load((ROOT / "contenus/a2b/s03.yaml").read_text(encoding="utf-8"))
     app = session["fiche"]["applications_labs"]["applications"][0]
