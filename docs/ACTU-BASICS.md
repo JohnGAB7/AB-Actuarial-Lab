@@ -33,7 +33,7 @@ Le niveau diffère : la vidéo part de zéro et couvre toute la matière de la s
 1. Les séances du module sont écrites ici, et JG les travaille jusqu'à maîtriser le module.
 2. Un fichier `a-produire/<module>.md` est alors déposé (voir `a-produire/README.md`) : notions, exercices corrigés, pièges, vocabulaire anglais, notes pour la vidéo. C'est l'entrée du projet Actu-Basics.
 3. Circuit habituel d'Actu-Basics : Claude structure, ChatGPT relit, JG valide, puis le moteur rend la vidéo.
-4. La vidéo apparaît dans l'étape 1 de la séance (champ `media`, fichiers MP4 et sous-titres WebVTT dans `site/assets/videos/`). Elle est d'abord servie par le site ; une fois publiée sur YouTube, elle sera remplacée par la vidéo YouTube, pour que les vues y comptent.
+4. La vidéo est publiée sur YouTube (non répertoriée) et apparaît dans l'étape « La vidéo de la séance » (champ `actu_basics.videos`, un identifiant YouTube par langue), pour que les vues comptent sur YouTube. Le champ `media` (fichiers MP4 et WebVTT dans `site/assets/videos/`) reste possible pour une vidéo pas encore publiée.
 
 Décisions de JG du 23 novembre 2026 : une **vidéo longue 16:9 par séance**, complète (toute la séance, faits réels sourcés, animations), et des **vidéos verticales de moins de 3 minutes**, une par notion, pour réviser. À partir de la deuxième vidéo, un **fil rouge** relie les vidéos : le contrat d'assurance vie de clients fictifs de JG's Holding, construit composante après composante. Les vidéos suivent les parties du site déjà finalisées, en commençant par les fondamentaux.
 
@@ -43,7 +43,7 @@ Un script d'export YAML vers fiche de conception pourra venir quand trois ou qua
 
 | Séance | Vidéo | Durée | Fichiers | État |
 |---|---|---|---|---|
-| a1/s01 | « Intérêt simple, intérêt composé et annuités certaines » / “Simple interest, compound interest and annuities” | FR 14 min 41, EN 15 min | `site/assets/videos/a1-s01-*` (MP4 et sous-titres WebVTT) | validée par JG le 23/11/2026 ; sur le site, à remplacer par YouTube à la publication |
+| a1/s01 | « Intérêt simple, intérêt composé et annuités certaines » / “Simple interest, compound interest and annuities” | FR 14 min 41, EN 15 min | YouTube FR `lv52SDEKx00`, EN `l6Y2dwFY34w` | validée par JG le 23/11/2026 ; en ligne sur YouTube et sur le site (anciens fichiers MP4 retirés le 06/12/2026) |
 
 Chapitres (FR) : 0:00 Introduction · 0:55 Taux d'intérêt et intérêt simple · 2:48 Intérêt composé · 4:54 Actualisation · 6:21 Taux d'escompte · 7:46 Taux équivalents · 9:44 Annuités certaines · 12:34 Exercice.
 Source de la vidéo : fiche `contenus/fiches/2026-11-act-a1-s01-interet-et-annuites.yaml` du dépôt Actu-Basics (registre `docs/actuariat/videos-seances.yaml`). Les chiffres sont ceux de la séance (taux fictif de 2,5 %) ; les faits réels cités sont sourcés dans la fiche.
