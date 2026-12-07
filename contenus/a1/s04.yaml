@@ -17,7 +17,7 @@ actu_basics:
     - {id: "RnoI8wPN8LA", langue: en, titre: "Loans and amortization: in a loan payment, how much really repays?", duree: "10:56"}
 
 fiche:
-  statut: brouillon
+  statut: prete
   vue_ensemble:
     question: "Comment décomposer un remboursement, calculer le solde restant dû et comparer des taux de rendement ?"
     pourquoi: "L'amortissement transforme un emprunt en flux périodiques. Comprendre la composition d'un paiement, le solde et les méthodes de valorisation est essentiel en crédit, assurance, retraite et analyse d'investissement."
