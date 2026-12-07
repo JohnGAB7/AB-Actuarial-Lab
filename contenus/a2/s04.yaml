@@ -8,7 +8,7 @@ duree: 30
 
 actu_basics:
   episode: "A2 · Probability for insurance"
-  statut: "A2.01 publiée en anglais"
+  statut: "en ligne (YouTube), vidéo de la séance A2.04"
   accroche_fr: "Pourquoi le coût moyen d'un sinistre est-il plus prévisible avec 10 000 contrats ?"
   accroche_en: "Why is the average claim cost more predictable with 10,000 policies?"
   videos:
@@ -325,7 +325,7 @@ etapes:
     titre: "L'intuition en vidéo"
     minutes: 7
     texte: >-
-      La leçon Actu-Basics A2.01 montre, avec un portefeuille de téléphones, pourquoi le coût moyen devient
+      La vidéo Actu-Basics de la séance A2.04 montre, avec un portefeuille de téléphones, pourquoi le coût moyen devient
       prévisible quand le nombre de contrats augmente, et sous quelles hypothèses. Elle est en ligne en anglais.
 
   - type: rappel
