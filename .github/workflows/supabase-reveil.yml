@@ -1,0 +1,30 @@
+# Garde le projet Supabase actif : un projet gratuit sans activité pendant 7 jours est mis en pause.
+# Un appel par semaine, le mercredi matin (décision de JG, 07/12/2026). Seule la clé publique est utilisée.
+name: supabase-reveil
+on:
+  schedule:
+    - cron: "0 6 * * 3"   # Wednesday 06:00 UTC (07:00 in Brussels in winter, 08:00 in summer)
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reveil:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Appeler la base
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ]; then
+            echo "::warning title=Supabase::Variable SUPABASE_URL absente : rien à réveiller"
+            exit 0
+          fi
+          # A REST query reaches the database; RLS keeps the rows closed to the publishable key.
+          code=$(curl -s --max-time 30 -o /dev/null -w '%{http_code}' \
+            "$SUPABASE_URL/rest/v1/progression?select=seance_id&limit=1" -H "apikey: $SUPABASE_PUBLISHABLE_KEY") || code=000
+          echo "::notice title=Supabase::HTTP $code"
+          if [ "$code" = "000" ] || [ "${code:0:1}" = "5" ]; then
+            echo "::error title=Supabase::Projet injoignable (en pause ?) : le relancer dans le tableau de bord Supabase"
+            exit 1
+          fi
