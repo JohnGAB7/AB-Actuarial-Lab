@@ -18,13 +18,26 @@ Le compte est facultatif. Sans compte, la progression reste dans le navigateur. 
 4. **Donner les deux valeurs publiques au site.** Dans *Project Settings > API Keys*, copier l'URL du projet et la clé *publishable*. Puis, sur GitHub : *Settings > Secrets and variables > Actions > onglet Variables > New repository variable* :
    - `SUPABASE_URL` = `https://<ref>.supabase.co`
    - `SUPABASE_PUBLISHABLE_KEY` = `sb_publishable_…`
-5. **Relancer le déploiement.** *Actions > site > Run workflow* sur `main`.
+5. **Créer la fonction de réveil.** Dans *SQL Editor*, coller le contenu de `supabase/migrations/002_ping.sql` et cliquer sur *Run* (voir « Garder le projet éveillé » plus bas).
+6. **Relancer le déploiement.** *Actions > site > Run workflow* sur `main`.
 
 ## Données
 
 Table `public.progression`, une ligne par apprenant et par séance : `etapes` (étapes terminées), `code` (le code de l'exercice, 20 000 caractères au plus), `code_at`, `updated_at`. RLS : chacun ne lit et n'écrit que ses propres lignes. La fonction `supprimer_mon_compte()` permet à un apprenant d'effacer son compte ; ses lignes partent avec lui.
 
 Fusion entre appareils : les étapes terminées sont l'union des deux côtés ; pour le code, la version modifiée le plus récemment l'emporte.
+
+## Garder le projet éveillé
+
+Un projet gratuit sans activité pendant 7 jours est mis en pause. Le workflow `supabase-reveil` appelle la base le lundi et le jeudi à 06:00 UTC (`POST /rest/v1/rpc/ping`, clé publique). La fonction `public.ping()` renvoie `pong`, ne lit aucune table et ne donne accès à rien. Le workflow échoue (croix rouge, e-mail de GitHub) dès que la réponse n'est pas un succès, et affiche la réponse de Supabase.
+
+Si la fonction n'existe pas encore, coller cette ligne dans *SQL Editor* puis cliquer sur *Run* :
+
+```sql
+create or replace function public.ping() returns text language sql stable set search_path = '' as $$ select 'pong'::text $$; revoke all on function public.ping() from public; grant execute on function public.ping() to anon, authenticated;
+```
+
+Si le projet est déjà en pause, le relancer dans le tableau de bord Supabase (*Restore project*), puis lancer *Actions > supabase-reveil > Run workflow* pour vérifier.
 
 ## Limite à connaître
 
