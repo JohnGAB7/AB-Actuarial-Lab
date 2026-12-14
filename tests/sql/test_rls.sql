@@ -117,4 +117,11 @@ do $$ begin
   if (select count(*) from public.progression) <> 0 then raise exception 'progress survived account deletion'; end if;
 end $$;
 
+-- The keep-alive function answers an anonymous visitor and reads nothing.
+set role anon;
+do $$ begin
+  if public.ping() <> 'pong' then raise exception 'ping must answer pong'; end if;
+end $$;
+reset role;
+
 select 'RLS OK' as resultat;

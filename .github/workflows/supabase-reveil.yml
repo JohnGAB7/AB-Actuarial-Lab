@@ -1,9 +1,11 @@
 # Garde le projet Supabase actif : un projet gratuit sans activité pendant 7 jours est mis en pause.
-# Un appel par semaine, le mercredi matin (décision de JG, 07/12/2026). Seule la clé publique est utilisée.
+# Deux appels par semaine, lundi et jeudi (décision de JG, 14/12/2026), pour qu'un échec isolé ne suffise pas à la pause.
+# Seule la clé publique est utilisée. La fonction public.ping() (supabase/migrations/002_ping.sql) renvoie une constante
+# et ne lit aucune donnée : l'appel touche vraiment la base sans rien exposer.
 name: supabase-reveil
 on:
   schedule:
-    - cron: "0 6 * * 3"   # Wednesday 06:00 UTC (07:00 in Brussels in winter, 08:00 in summer)
+    - cron: "0 6 * * 1,4"   # Monday and Thursday 06:00 UTC
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,15 +18,24 @@ jobs:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
         run: |
-          if [ -z "$SUPABASE_URL" ]; then
-            echo "::warning title=Supabase::Variable SUPABASE_URL absente : rien à réveiller"
-            exit 0
-          fi
-          # A REST query reaches the database; RLS keeps the rows closed to the publishable key.
-          code=$(curl -s --max-time 30 -o /dev/null -w '%{http_code}' \
-            "$SUPABASE_URL/rest/v1/progression?select=seance_id&limit=1" -H "apikey: $SUPABASE_PUBLISHABLE_KEY") || code=000
-          echo "::notice title=Supabase::HTTP $code"
-          if [ "$code" = "000" ] || [ "${code:0:1}" = "5" ]; then
-            echo "::error title=Supabase::Projet injoignable (en pause ?) : le relancer dans le tableau de bord Supabase"
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "::error title=Supabase::Variable SUPABASE_URL ou SUPABASE_PUBLISHABLE_KEY absente : la base ne peut pas être réveillée"
             exit 1
           fi
+          code=$(curl -s --max-time 30 -o reponse.txt -w '%{http_code}' -X POST \
+            "$SUPABASE_URL/rest/v1/rpc/ping" \
+            -H "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+            -H "Content-Type: application/json" -d '{}') || code=000
+          echo "::notice title=Supabase::HTTP $code"
+          if [ "${code:0:1}" != "2" ]; then
+            echo "Réponse :"; cat reponse.txt 2>/dev/null; echo
+            if [ "$code" = "404" ]; then
+              echo "::error title=Supabase::Fonction ping absente : coller supabase/migrations/002_ping.sql dans le SQL Editor (docs/SUPABASE.md)"
+            elif [ "$code" = "000" ] || [ "${code:0:1}" = "5" ]; then
+              echo "::error title=Supabase::Projet injoignable (en pause ?) : le relancer dans le tableau de bord Supabase"
+            else
+              echo "::error title=Supabase::Appel refusé (HTTP $code) : vérifier la clé publique et les droits de public.ping()"
+            fi
+            exit 1
+          fi
+          echo "Réponse : $(cat reponse.txt)"
