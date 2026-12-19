@@ -86,7 +86,7 @@ etapes:
 
   - titre: "By hand"
     intro: >-
-      A fictional insurer covers smartphones for one year. At most one claim a year. Calculate, then enter your results in euros to 2 decimal places.
+      A fictional insurer covers smartphones for one year. At most one claim a year. Calculate, then enter your results in euros.
       Deductible: 50. Loadings: 20% of the gross premium. Portfolio: 2,000 policies.
       $\Pi$: pure premium, no deductible; $\Pi_{50}$: pure premium with the deductible; $P$: gross premium with the deductible.
     donnees:

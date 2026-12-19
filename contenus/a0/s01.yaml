@@ -122,7 +122,7 @@ etapes:
     titre: "À la main"
     minutes: 4
     intro: >-
-      Un assureur fictif couvre des smartphones pour un an. Au plus un sinistre par an. Calcule, puis saisis tes résultats en euros à 2 décimales.
+      Un assureur fictif couvre des smartphones pour un an. Au plus un sinistre par an. Calcule, puis saisis tes résultats en euros.
       Franchise : 50 €. Chargements : 20 % de la prime commerciale. Portefeuille : 2 000 contrats.
       $\Pi$ : prime pure sans franchise ; $\Pi_{50}$ : prime pure avec la franchise ; $P$ : prime commerciale avec la franchise.
     donnees:
