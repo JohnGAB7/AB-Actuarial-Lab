@@ -9,7 +9,7 @@ const UI = {
     prev: "← Précédente", next: "Suivante →", finish: "Terminer",
     labAria: "Force de mortalité de la table MK selon l'âge, échelle logarithmique", age: "Âge", years: " ans",
     labEyebrow: "Manipule", labHint: "Fais glisser l'âge : la table MK de ton simulateur répond.",
-    videoSoon: "Vidéo en préparation", subtitles: "Français", play: "Regarder", otherLang: "en anglais", job: "Dans ton métier", further: "Pour aller plus loin",
+    videoSoon: "Vidéo en préparation", videoOn: (d) => "En ligne le " + d, subtitles: "Français", play: "Regarder", job: "Dans ton métier", further: "Pour aller plus loin",
     recap: "Rappel", example: "Exemple", pitfall: "Piège", right: "Juste.", wrong: "Pas tout à fait.",
     score: (k, n) => `${k} sur ${n}`, scoreLbl: "Score",
     check: "Vérifier", toFill: "à remplir", good: "juste", bad: "à revoir", solution: "Voir la solution", placeholder: "0,0000",
@@ -31,7 +31,7 @@ const UI = {
     prev: "← Previous", next: "Next →", finish: "Finish",
     labAria: "Force of mortality of the MK table by age, log scale", age: "Age", years: " years",
     labEyebrow: "Try it", labHint: "Drag the age: the MK table from your simulator responds.",
-    videoSoon: "Video in preparation", subtitles: "English", play: "Watch", otherLang: "in French", job: "On the job", further: "Further reading",
+    videoSoon: "Video in preparation", videoOn: (d) => "Online on " + d, subtitles: "English", play: "Watch", job: "On the job", further: "Further reading",
     recap: "Recap", example: "Example", pitfall: "Pitfall", right: "Correct.", wrong: "Not quite.",
     score: (k, n) => `${k} of ${n}`, scoreLbl: "Score",
     check: "Check", toFill: "to fill in", good: "correct", bad: "try again", solution: "Show the solution", placeholder: "0.0000",
@@ -277,10 +277,9 @@ function interactif() {
 /* ---------- Vidéos ---------- */
 // Nothing is loaded from YouTube until the learner clicks: no cookie, no request, no tracking before that.
 const YT_ID = /^[A-Za-z0-9_-]{11}$/;
-function lecteur(v, grand) {
-  const autre = v.langue !== LANG;
-  const meta = [v.duree, autre ? UI.otherLang : ""].filter(Boolean).join(" · ");
-  const bouton = el("button", { type: "button", class: "video video-play" + (grand ? "" : " small"), "aria-label": UI.play + " : " + v.titre },
+function lecteur(v) {
+  const meta = v.duree || "";
+  const bouton = el("button", { type: "button", class: "video video-play", "aria-label": UI.play + " : " + v.titre },
     el("div", { class: "video-in" },
       el("span", { class: "eyebrow light" }, "Actu-Basics" + (meta ? " · " + meta : "")),
       el("p", { class: "video-q" }, v.titre),
@@ -310,8 +309,20 @@ const R = {
       return [player, el("p", {}, e.texte)];
     }
     const ab = S.actu_basics || {};
-    const vids = (ab.videos || []).filter((v) => YT_ID.test(v.id || ""));
-    if (!vids.length) {
+    // Only the video in the page language (JG, 19/12/2026): French page, French video; English page, English video.
+    const v = (ab.videos || []).find((x) => x.langue === LANG && YT_ID.test(x.id || ""));
+    // A scheduled video stays private on YouTube until its release time: announce the date instead of a dead player.
+    const sortie = v && v.sortie ? new Date(v.sortie) : null;
+    if (v && sortie && Date.now() < sortie.getTime()) {
+      const jour = sortie.toLocaleDateString(LANG === "en" ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric" });
+      return [el("div", { class: "video" },
+        el("div", { class: "video-in" },
+          el("span", { class: "eyebrow light" }, "Actu-Basics" + (v.duree ? " · " + v.duree : "")),
+          el("p", { class: "video-q" }, v.titre),
+          el("span", { class: "pill" }, UI.videoOn(jour)))),
+        el("p", {}, e.texte)];
+    }
+    if (!v) {
       return [el("div", { class: "video" },
         el("div", { class: "video-in" },
           el("span", { class: "eyebrow light" }, "Actu-Basics · " + (ab.episode || "")),
@@ -319,9 +330,7 @@ const R = {
           el("span", { class: "pill" }, UI.videoSoon))),
         el("p", {}, e.texte)];
     }
-    // The page language first; the other language stays available, labelled as such.
-    vids.sort((a, b) => (a.langue === LANG ? 0 : 1) - (b.langue === LANG ? 0 : 1));
-    return [el("div", { class: "videos" }, ...vids.map((v, k) => lecteur(v, k === 0))), el("p", {}, e.texte)];
+    return [el("div", { class: "videos" }, lecteur(v)), el("p", {}, e.texte)];
   },
   rappel(e) {
     return e.blocs.map((b) => {

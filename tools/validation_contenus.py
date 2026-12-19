@@ -67,10 +67,15 @@ def _safe_exercise_path(value: Any) -> Path | None:
 
 
 YOUTUBE_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
+SORTIE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$")
 
 
 def _verifier_videos(videos: Any, label: str) -> list[str]:
-    """Published Actu-Basics videos: an 11-character YouTube id, a language and a title."""
+    """Actu-Basics videos: an 11-character YouTube id, a language and a title.
+
+    « sortie » (optional) is the scheduled YouTube release, ISO 8601 with its UTC offset
+    (2026-12-25T10:00:00+01:00): before it the site announces the date instead of the player.
+    """
     if videos is None:
         return []
     if not isinstance(videos, list) or not videos:
@@ -81,7 +86,7 @@ def _verifier_videos(videos: Any, label: str) -> list[str]:
         if not isinstance(video, dict):
             errors.append(f"{item}: la vidéo doit être un objet YAML.")
             continue
-        errors.extend(_unknown_keys(video, {"id", "langue", "titre", "duree"}, item))
+        errors.extend(_unknown_keys(video, {"id", "langue", "titre", "duree", "sortie"}, item))
         if not isinstance(video.get("id"), str) or not YOUTUBE_ID.fullmatch(video["id"]):
             errors.append(f"{item}: « id » doit être un identifiant YouTube de 11 caractères.")
         if video.get("langue") not in {"fr", "en"}:
@@ -90,6 +95,8 @@ def _verifier_videos(videos: Any, label: str) -> list[str]:
             errors.append(f"{item}: « titre » doit être un texte non vide.")
         if "duree" in video and not _text(video.get("duree")):
             errors.append(f"{item}: « duree » doit être un texte comme 6:42.")
+        if "sortie" in video and not (isinstance(video["sortie"], str) and SORTIE.fullmatch(video["sortie"])):
+            errors.append(f"{item}: « sortie » doit être une date ISO avec fuseau, comme 2026-12-25T10:00:00+01:00.")
     return errors
 
 
