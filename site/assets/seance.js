@@ -412,7 +412,7 @@ const R = {
     const summary = el("p", { class: "res-sum" }, UI.runHint);
     const run = el("button", { class: "btn", type: "button" }, el("span", {}, UI.run), el("kbd", {}, "Ctrl ↵"));
     const reset = el("button", { class: "btn ghost", type: "button" }, UI.reset);
-    const shell = el("div", { class: "editor" }, el("div", { class: "editor-bar" }, el("span", { class: "dots" }, el("i"), el("i"), el("i")), el("span", { class: "mono fname" }, e.fichier.split("/").pop())), ta);
+    const shell = el("div", { class: "editor" }, el("div", { class: "editor-bar" }, el("span", { class: "dots" }, el("i"), el("i"), el("i")), el("span", { class: "mono fname" }, document.createTextNode(e.fichier.split("/").pop()))), ta);
     let cm = null;
     const value = () => (cm ? cm.getValue() : ta.value);
     requestAnimationFrame(() => {

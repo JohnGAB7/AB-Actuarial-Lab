@@ -10,17 +10,16 @@ domaines:
   - id: fondamentaux
     titre: "Fondamentaux"
     en: "Foundations"
-    accroche: "Le langage commun de tous les actuaires : intérêt, probabilités, statistique."
-    accroche_en: "The common language of every actuary: interest, probability, statistics."
+    accroche: "Le métier, puis le langage commun de tous les actuaires : intérêt, probabilités, statistique."
+    accroche_en: "The profession, then the common language of every actuary: interest, probability, statistics."
     modules:
+      - {id: a0, titre: "A0 · Le métier d'actuaire", en: "The actuarial profession", seances: [a0/s01]}
       - id: a1
         titre: "A1 · Mathématiques financières"
         en: "Financial mathematics"
         seances: [a1/s01, a1/s02, a1/s03, a1/s04, a1/s05]
-        # Vidéos manga Parcours actuariel 1 et 2 (introduction et prérequis de A1 s01), programmées sur YouTube (lots du robot Actu-Basics).
+        # Vidéo manga Parcours actuariel 2 (prérequis de A1 s01), programmée sur YouTube (lots du robot Actu-Basics). La vidéo 1 est celle de A0 s01.
         videos_intro:
-          - {id: "iHH4TR42QbQ", langue: fr, titre: "Actuaire : le métier et la prime pure, cours et exercices", duree: "15:31", sortie: "2026-12-20T10:00:00+01:00"}
-          - {id: "WPfvlFGR11A", langue: en, titre: "What do actuaries do? Pure premium explained, with exercises", duree: "16:45", sortie: "2026-12-20T16:00:00+01:00"}
           - {id: "1OgxwiL3zNE", langue: fr, titre: "Intérêt simple et intérêt composé : faire grandir une somme", duree: "15:22", sortie: "2026-12-23T10:00:00+01:00"}
           - {id: "3dBfYNBF4ak", langue: en, titre: "Simple and compound interest: growing a sum of money", duree: "16:54", sortie: "2026-12-23T16:00:00+01:00"}
       - {id: a2, titre: "A2 · Probabilités pour l'assurance", en: "Probability for insurance", seances: [a2/s01, a2/s02, a2/s03, a2/s04, a2/s05, a2/s06]}

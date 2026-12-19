@@ -518,3 +518,28 @@ def test_aucun_texte_court_ne_contient_de_saut_de_ligne():
                 assert "\n" not in e["titre"], (sid, langue)
                 for q in e.get("questions", []):
                     assert all("\n" not in o for o in q["options"]), (sid, langue, q["q"])
+
+
+def test_calcul_a0_s01_recalcule_depuis_le_tableau():
+    """A0.01: pure premium, deductible, gross premium and portfolio cost, from the table and the intro."""
+    s = charger_seance("a0/s01")
+    calc = next(e for e in s["etapes"] if e["type"] == "calcul")
+    lignes = calc["donnees"]["lignes"]
+    p = [float(v.replace(" %", "").replace(",", ".")) / 100 for v in lignes[0][1:]]
+    c = [float(v.replace(" ", "")) for v in lignes[1][1:]]
+    assert "Franchise : 50 €" in calc["intro"] and "20 % de la prime commerciale" in calc["intro"] and "2 000 contrats" in calc["intro"]
+    pure = sum(pk * ck for pk, ck in zip(p, c))
+    franchise = sum(pk * max(ck - 50, 0) for pk, ck in zip(p, c))
+    attendu = {"pure": pure, "franchise": franchise, "commerciale": franchise / 0.8, "portefeuille": 2000 * franchise}
+    for champ in calc["champs"]:
+        assert abs(champ["valeur"] - attendu[champ["cle"]]) < 1e-9, champ["cle"]
+
+
+def test_quiz_a0_s01_chiffres():
+    """A0.01 quiz: bike theft, deductible and gross premium answers."""
+    s = charger_seance("a0/s01")
+    q = next(e for e in s["etapes"] if e["type"] == "quiz")["questions"]
+    assert q[1]["options"][q[1]["reponse"]] == f"{0.05 * 400:.0f} €"
+    assert q[2]["options"][q[2]["reponse"]] == f"{max(80 - 100, 0)} €"
+    assert abs(30 / (1 - 0.25) - 40) < 1e-12 and q[3]["options"][q[3]["reponse"]] == "40 €"
+    assert abs(30 * 1.25 - 37.5) < 1e-12  # the trap answer
