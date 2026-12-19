@@ -327,6 +327,11 @@ a.mod .mod-n{color:var(--progress);font-weight:600}
 .sea-n{font-size:.85rem;color:var(--muted);width:24px;flex:none}
 .sea-x{font-size:.85rem;font-weight:600;color:var(--progress)}
 .sea.fini .sea-x{color:var(--ok)}
+.page h2.eyebrow{margin:18px 0 -2px}
+.sea[data-sortie] .sea-s{width:200px}
+.sea[data-sortie] .sea-x{white-space:nowrap}
+.sea.a-venir{cursor:default}
+.sea.a-venir .sea-x{color:var(--muted);font-weight:500}
 @media (max-width:600px){.mod,.sea{flex-wrap:wrap;gap:12px}.mod-s,.sea-s{width:100%;justify-items:start}.sea-n{display:none}}
 .suite{display:grid;gap:8px;justify-self:end;text-align:right;text-decoration:none;color:var(--ink);font:500 1.3rem var(--f-display)}
 .suite .eyebrow{justify-content:flex-end}

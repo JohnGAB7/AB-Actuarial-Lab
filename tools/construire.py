@@ -104,7 +104,7 @@ TXT = {
         "hero": "Un rappel court, des questions, un calcul à la main, puis ton propre code Python. Les termes anglais à chaque étape.",
         "commencer": "Commencer", "les_domaines": "Les domaines", "h2": "Sept domaines, une séance de 25 minutes à la fois.",
         "lead": "Commence par les fondamentaux, puis suis l'ordre conseillé. Les domaines marqués « bientôt » se rempliront au fil du parcours.",
-        "domaine": "Domaine", "suivant": "Domaine suivant", "module": "Module", "min_etapes": lambda d, n: f"{d} min · {n} étapes",
+        "domaine": "Domaine", "suivant": "Domaine suivant", "module": "Module", "intro": "Avant de commencer", "video_ab": "Vidéo Actu-Basics", "regarder": "Regarder sur YouTube ↗", "seances_t": "Les séances", "min_etapes": lambda d, n: f"{d} min · {n} étapes",
         "commencer_f": "Commencer", "progression": "Progression de la séance", "etapes": "Étapes",
         "compte_desc": "Compte facultatif pour retrouver ta progression partout.",
     },
@@ -119,7 +119,7 @@ TXT = {
         "hero": "A short recap, questions, a calculation by hand, then your own Python code. French and English terms at every step.",
         "commencer": "Start", "les_domaines": "The domains", "h2": "Seven domains, one 25-minute session at a time.",
         "lead": "Start with the foundations, then follow the suggested order. Domains marked “soon” will fill up as the path grows.",
-        "domaine": "Domain", "suivant": "Next domain", "module": "Module", "min_etapes": lambda d, n: f"{d} min · {n} steps",
+        "domaine": "Domain", "suivant": "Next domain", "module": "Module", "intro": "Before you start", "video_ab": "Actu-Basics video", "regarder": "Watch on YouTube ↗", "seances_t": "The sessions", "min_etapes": lambda d, n: f"{d} min · {n} steps",
         "commencer_f": "Start", "progression": "Session progress", "etapes": "Steps",
         "compte_desc": "Optional account to keep your progress on every device.",
     },
@@ -391,13 +391,25 @@ def page_module(d: dict, m: dict, infos: dict, langue: str) -> str:
             f'<span class="sea-s"><span class="sea-d">{t["min_etapes"](s["duree"], len(s["etapes"]))}</span>'
             f'<span class="barre" aria-hidden="true"><i></i></span><span class="sea-x" data-etat>{t["commencer_f"]}</span></span></a></li>')
     code, nom = mod_titre(m, langue).split(" · ", 1)
+    # Introductory videos of the module: only the one in the page language (JG, 19/12/2026).
+    intro = []
+    for v in (x for x in m.get("videos_intro", []) if x["langue"] == langue):
+        sortie = f' data-sortie="{e(v["sortie"])}"' if v.get("sortie") else ""
+        meta = t["video_ab"] + (f' · {e(v["duree"])}' if v.get("duree") else "")
+        intro.append(
+            f'<li><a class="sea" href="https://www.youtube.com/watch?v={e(v["id"])}" target="_blank" rel="noopener"{sortie}>'
+            f'<span class="sea-n mono" aria-hidden="true">▶</span>'
+            f'<span class="sea-c"><span class="sea-t">{e(v["titre"])}</span><span class="sea-en">{meta}</span></span>'
+            f'<span class="sea-s"><span class="sea-x" data-sortie-etat>{t["regarder"]}</span></span></a></li>')
+    bloc_intro = (f'<h2 class="eyebrow">{t["intro"]}</h2><ol class="seas">{"".join(intro)}</ol>'
+                  f'<h2 class="eyebrow">{t["seances_t"]}</h2>') if intro else ""
     return (
         f'<main class="page gutter">'
         f'<nav class="fil" aria-label="{e(t["fil"])}"><a href="../index.html">{t["accueil"]}</a><span>/</span>'
         f'<a href="../{d["id"]}/index.html">{e(dom_court(d, langue))}</a><span>/</span><span>{e(code)}</span></nav>'
         f'<div class="page-head"><span class="eyebrow">{t["module"]}</span><h1>{e(nom)}</h1>'
         f'<p class="en">{e(mod_sous(m, langue))}</p></div>'
-        f'<ol class="seas">{"".join(lignes)}</ol></main>')
+        f'{bloc_intro}<ol class="seas">{"".join(lignes)}</ol></main>')
 
 
 def config_supabase(env=None) -> dict:

@@ -528,7 +528,8 @@ def verifier_parcours(plan: Any) -> list[str]:
             if not isinstance(module, dict):
                 errors.append(f"{module_label}: le module doit être un objet YAML.")
                 continue
-            errors.extend(_unknown_keys(module, {"id", "titre", "en", "seances"}, module_label))
+            errors.extend(_unknown_keys(module, {"id", "titre", "en", "seances", "videos_intro"}, module_label))
+            errors.extend(_verifier_videos(module.get("videos_intro"), f"{module_label}, videos_intro"))
             module_id = module.get("id")
             if not _text(module_id) or module_id in module_ids:
                 errors.append(f"{module_label}: « id » doit être un texte non vide et unique.")

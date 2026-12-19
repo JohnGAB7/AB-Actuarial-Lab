@@ -13,6 +13,18 @@
     } catch (e) { return 0; }
   };
 
+  // Scheduled YouTube videos stay private until their release time: show the date instead of a dead link.
+  document.querySelectorAll("[data-sortie]").forEach(function (a) {
+    var sortie = new Date(a.getAttribute("data-sortie"));
+    if (!(Date.now() < sortie.getTime())) return;
+    var jour = sortie.toLocaleDateString(EN ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric" });
+    var etat = a.querySelector("[data-sortie-etat]");
+    if (etat) etat.textContent = tr("En ligne le ", "Online on ") + jour;
+    a.removeAttribute("href");
+    a.setAttribute("aria-disabled", "true");
+    a.classList.add("a-venir");
+  });
+
   function afficher() {
     var etat = plan.map(function (p) { return { p: p, f: Math.min(faites(p.s), p.n) }; });
     var somme = function (filtre) {
