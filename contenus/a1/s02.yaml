@@ -279,12 +279,12 @@ fiche:
 
 actu_basics:
   episode: "A1 · Financial mathematics"
-  statut: "en ligne (YouTube, non répertoriée)"
+  statut: "vidéo manga programmée sur YouTube le 27/12/2026 (FR 10 h, EN 16 h, heure de Bruxelles)"
   accroche_fr: "6 % par an, payés chaque mois : est-ce vraiment 6 % ?"
   accroche_en: "6% a year, paid monthly: is it really 6%?"
   videos:
-    - {id: "idej8YWN78o", langue: fr, titre: "Taux nominaux et paiements mensuels : 6 % par an, est-ce vraiment 6 % ?", duree: "14:56"}
-    - {id: "j0vU4c8tbwI", langue: en, titre: "Nominal rates and monthly payments: 6% a year, is it really 6%?", duree: "14:28"}
+    - {id: "aPAP2r8B7oQ", langue: fr, titre: "Taux nominaux et paiements mensuels : 6 % par an, est-ce vraiment 6 % ?", duree: "15:01", sortie: "2026-12-27T10:00:00+01:00"}
+    - {id: "MxFJgbb1QTs", langue: en, titre: "Nominal rates and monthly payments: is 6% a year really 6%?", duree: "15:46", sortie: "2026-12-27T16:00:00+01:00"}
 
 etapes:
   - type: quiz

@@ -1,0 +1,109 @@
+# English texts for session A0.01. Numbers, answers and tests live in contenus/a0/s01.yaml.
+titre: "Risk, the insurance contract and the pure premium"
+
+etapes:
+  - titre: "The session video"
+    texte: >-
+      The whole session in a quarter-hour Actu-Basics video: what actuaries do, what an insurance contract contains,
+      then the pure premium and the gross premium, with exam-style solved exercises.
+      Watch it all before the recap.
+
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          An <b>actuary</b> <i>(actuaire)</i> puts a money value on uncertain events: a death, an accident, a life
+          longer than expected, a fall in interest rates. With probability, statistics and finance, the actuary sets
+          the <b>premiums</b>, the <b>reserves</b> <i>(provisions)</i> and the <b>capital</b> that an insurer, a pension
+          plan or a bank must hold. In Canada and the United States, the credential comes from the SOA or CAS exams,
+          then membership of the Canadian Institute of Actuaries.
+      - p: >-
+          An <b>insurance policy</b> <i>(contrat d'assurance)</i> exchanges a certain amount, the <b>premium</b>
+          <i>(prime)</i>, paid in advance, for an uncertain <b>benefit</b> <i>(prestation)</i>, paid if a covered
+          event occurs. The policy sets out the <b>coverage</b> <i>(garantie)</i>, the <b>exclusions</b>, the
+          <b>term</b>, the <b>deductible</b> <i>(franchise)</i> and often a limit.
+          What makes the job special: the price is set <b>before</b> the cost is known. This is the inverted production cycle.
+      - p: >-
+          Let $S$ be the annual claim cost of a policy. The <b>pure premium</b> <i>(prime pure)</i> is its
+          expected value. If at most one claim can occur in the year, of cost $c_k$ with probability $p_k$:
+      - {}
+      - p: >-
+          With a deductible $d$, the insurer only pays the part of the claim above $d$, and nothing if the claim is
+          smaller. The gross premium <i>(prime commerciale)</i> adds <b>loadings</b> <i>(chargements)</i> for
+          expenses and profit. If they are a share $\theta$ of the gross premium $P$:
+      - formule: |
+          \begin{gathered}
+          \text{payment} = (X - d)_+ = \max(X - d,\, 0) \\[6pt]
+          P = \Pi + \theta P \;\Longleftrightarrow\; P = \frac{\Pi}{1 - \theta}
+          \end{gathered}
+      - note: >-
+          The pure premium does not protect the insurer from a bad year; <b>risk pooling</b>
+          <i>(mutualisation)</i> does. Over $n$ independent policies, the average cost per policy gets closer to
+          $\mathbb{E}[S]$ as $n$ grows (law of large numbers). You will check it in A2.
+      - sources:
+          - {titre: "Klugman, Panjer and Willmot, Loss Models, ch. 3 and 8", detail: "Pure premium, deductibles and coverage modifications"}
+          - {titre: "SOA, Exam P (Probability)", detail: "Expected claims and deductibles: exam-style questions"}
+          - {titre: "Canadian Institute of Actuaries", detail: "The actuarial credential in Canada (FCIA) and the standards of practice"}
+
+  - titre: "Check"
+    intro: "Four questions. Answer without rereading the recap."
+    questions:
+      - q: "What is the pure premium of a policy?"
+        options: ["The price the policyholder pays", "The expected claim cost of the policy, with no expenses or margin", "The largest possible claim"]
+        pourquoi:
+          rappel: >-
+            The pure premium is the expected annual claim cost of a policy. It contains neither the insurer's expenses nor its margin.
+          exemple: >-
+            A 2% risk of costing 600 has a pure premium of $0.02 \times 600 = 12$.
+          piege: >-
+            The price the policyholder pays is the gross premium, which is higher. The worst claim matters for limits and capital, not for the pure premium.
+      - q: "A bike has a 5% chance a year of being stolen; it is worth 400. What is the pure premium?"
+        options: ["20", "400", "380"]
+        pourquoi:
+          rappel: >-
+            With a single possible claim, the pure premium is the probability times the cost.
+          exemple: >-
+            $0.05 \times 400 = 20$.
+          piege: >-
+            400 is the cost if the theft happens, not its expected cost. 380 makes no sense: you do not subtract the probability.
+      - q: "With a 100 deductible, how much does the insurer pay on an 80 claim?"
+        options: ["0", "80", "-20"]
+        pourquoi:
+          rappel: >-
+            The insurer pays the part of the claim above the deductible, and never a negative amount.
+          exemple: >-
+            $\max(80 - 100,\, 0) = 0$; for a 250 claim, $\max(250 - 100,\, 0) = 150$.
+          piege: >-
+            -20 would mean the policyholder pays the insurer back. 80 forgets the deductible.
+      - q: "Pure premium 30, loadings equal to 25% of the gross premium. What is the gross premium?"
+        options: ["37.50", "40", "30.75"]
+        pourquoi:
+          rappel: >-
+            When loadings are a share of the gross premium, the pure premium is the remaining share.
+          exemple: >-
+            $P = 30 / 0.75 = 40$: the loadings are $0.25 \times 40 = 10$, and $40 - 10 = 30$.
+          piege: >-
+            37.50 applies 25% to the pure premium, $30 \times 1.25$: the loadings would then be only 20% of the gross premium.
+
+  - titre: "By hand"
+    intro: >-
+      A fictional insurer covers smartphones for one year. At most one claim a year. Calculate, then enter your results in euros.
+      Deductible: 50. Loadings: 20% of the gross premium. Portfolio: 2,000 policies.
+      $\Pi$: pure premium, no deductible; $\Pi_{50}$: pure premium with the deductible; $P$: gross premium with the deductible.
+    donnees:
+      entetes: ['Claim', 'Broken screen', 'Theft or total loss']
+      lignes: [['$p_k$', '6%', '2%'], ['$c_k$ (€)', '150', '600']]
+    solution: |
+      No deductible: $0.06 \times 150 + 0.02 \times 600 = 9 + 12 = 21$.
+      With the deductible: $0.06 \times 100 + 0.02 \times 550 = 6 + 11 = 17$. $\quad$ Gross premium: $17 / 0.80 = 21.25$.
+      Portfolio: $2{,}000 \times 17 = 34{,}000$ of expected claims.
+
+  - titre: "Your turn to code"
+    intro: "Write the body of the three functions, without AI. All the tests must pass."
+    tests:
+      - {nom: 'The smartphone pure premium is 21'}
+      - {nom: 'The deductible never gives a negative payment'}
+      - {nom: 'With a 50 deductible, the pure premium is 17'}
+      - {nom: 'With 20% loadings, the gross premium is 21.25'}
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the French term and a job-interview sentence."

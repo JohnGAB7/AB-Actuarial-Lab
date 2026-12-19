@@ -524,13 +524,23 @@ def test_video_media_requires_existing_files_for_both_languages():
 
 
 def test_a1_session_videos_are_on_youtube_in_both_languages():
-    """A1.01 to A1.05: the session video is the unlisted YouTube one (JG, 29/11/2026), in French and English."""
+    """A1.01 to A1.05: the session video is the manga one on YouTube (JG, 19/12/2026), in French and English."""
     for numero in range(1, 6):
         session = yaml.safe_load((validation.CONTENT_DIR / "a1" / f"s0{numero}.yaml").read_text(encoding="utf-8"))
         langues = {video["langue"] for video in session["actu_basics"]["videos"]}
         assert langues == {"fr", "en"}, numero
         etape = next(step for step in session["etapes"] if step["type"] == "video")
         assert "media" not in etape, numero
+
+
+def test_scheduled_videos_carry_an_iso_release_time_with_offset():
+    session = valid_session()
+    video = {"id": "uJ_eQqqQB6s", "langue": "fr", "titre": "Séance", "sortie": "2026-12-25T10:00:00+01:00"}
+    session["actu_basics"] = {"videos": [video]}
+    assert verifier_seance(session, session_id="fixture") == []
+    for bad in ("2026-12-25", "25/12/2026 10:00", "2026-12-25T10:00:00", 20261225):
+        session["actu_basics"] = {"videos": [{**video, "sortie": bad}]}
+        assert verifier_seance(session, session_id="fixture"), bad
 
 
 def test_published_videos_need_a_youtube_id_a_language_and_a_title():

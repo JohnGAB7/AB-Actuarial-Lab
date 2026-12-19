@@ -13,6 +13,38 @@
     } catch (e) { return 0; }
   };
 
+  // Scheduled YouTube videos stay private until their release time: show the date instead of a dead link.
+  document.querySelectorAll("[data-sortie]").forEach(function (a) {
+    var sortie = new Date(a.getAttribute("data-sortie"));
+    if (!(Date.now() < sortie.getTime())) return;
+    var jour = sortie.toLocaleDateString(EN ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric" });
+    var etat = a.querySelector("[data-sortie-etat]");
+    if (etat) {
+      etat.textContent = (etat.getAttribute("data-sortie-prefixe") || tr("En ligne le", "Online on")) + " " + jour;
+      etat.classList.remove("play");
+      etat.classList.add("pill");
+    }
+    if (a.tagName === "BUTTON") a.disabled = true;
+    a.removeAttribute("href");
+    a.setAttribute("aria-disabled", "true");
+    a.classList.add("a-venir");
+  });
+
+  // Featured video: nothing is loaded from YouTube until the click (privacy-enhanced mode, no cookie before that).
+  document.querySelectorAll("button[data-yt]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (b.disabled || !/^[A-Za-z0-9_-]{11}$/.test(b.getAttribute("data-yt"))) return;
+      var f = document.createElement("iframe");
+      f.className = "video-frame home-video-card";
+      f.title = b.getAttribute("data-yt-titre") || "";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      f.src = "https://www.youtube-nocookie.com/embed/" + b.getAttribute("data-yt") + "?autoplay=1&rel=0";
+      b.replaceWith(f);
+    });
+  });
+
   function afficher() {
     var etat = plan.map(function (p) { return { p: p, f: Math.min(faites(p.s), p.n) }; });
     var somme = function (filtre) {

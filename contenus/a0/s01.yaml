@@ -1,0 +1,175 @@
+# Séance 1 du module A0 (Le métier d'actuaire), porte d'entrée du parcours.
+# Exemple fictif : une assurance de smartphone d'un assureur imaginaire. Les chiffres sont recalculés par tests/test_contenus.py.
+id: a0/s01
+module: a0
+titre: "Risque, contrat d'assurance et prime pure"
+en: "Risk, the insurance contract and the pure premium"
+duree: 30
+
+actu_basics:
+  # Vidéo manga « Parcours actuariel 1 » d'Actu-Basics (DEC-086 : une vidéo par séance du site).
+  episode: "A0 · The actuarial profession"
+  statut: "vidéo manga programmée sur YouTube le 20/12/2026 (FR 10 h, EN 16 h, heure de Bruxelles)"
+  accroche_fr: "Comment fixer aujourd'hui le prix d'un risque qui ne s'est pas encore produit ?"
+  accroche_en: "How do you price today a risk that has not happened yet?"
+  videos:
+    - {id: "iHH4TR42QbQ", langue: fr, titre: "Actuaire : le métier et la prime pure, cours et exercices", duree: "15:31", sortie: "2026-12-20T10:00:00+01:00"}
+    - {id: "WPfvlFGR11A", langue: en, titre: "What do actuaries do? Pure premium explained, with exercises", duree: "16:45", sortie: "2026-12-20T16:00:00+01:00"}
+
+etapes:
+  - type: video
+    titre: "La vidéo de la séance"
+    minutes: 15
+    texte: >-
+      Toute la séance en une vidéo Actu-Basics d'un quart d'heure : le métier d'actuaire, ce que contient un contrat
+      d'assurance, puis la prime pure et la prime commerciale, avec des exercices corrigés de type examen.
+      Regarde-la en entier avant le rappel.
+
+  - type: rappel
+    titre: "Le rappel"
+    minutes: 6
+    blocs:
+      - p: >-
+          L'<b>actuaire</b> <i>(actuary)</i> mesure en argent des événements incertains : un décès, un accident, une
+          vie plus longue que prévu, une baisse des taux. Avec les probabilités, la statistique et la finance, il fixe
+          les <b>primes</b>, les <b>provisions</b> <i>(reserves)</i> et le <b>capital</b> qu'une assurance, une caisse
+          de retraite ou une banque doit détenir. Au Canada et aux États-Unis, le titre s'obtient par les examens
+          de la SOA ou de la CAS, puis l'adhésion à l'Institut canadien des actuaires.
+      - p: >-
+          Un <b>contrat d'assurance</b> <i>(insurance policy)</i> échange une somme certaine, la <b>prime</b>
+          <i>(premium)</i>, payée d'avance, contre une <b>prestation</b> <i>(benefit)</i> incertaine, versée si un
+          événement couvert se produit. Le contrat précise la <b>garantie</b> <i>(coverage)</i>, les
+          <b>exclusions</b>, la <b>durée</b>, la <b>franchise</b> <i>(deductible)</i> et souvent un plafond.
+          Particularité du métier : le prix est fixé <b>avant</b> de connaître le coût. C'est l'inversion du cycle de production.
+      - p: >-
+          Soit $S$ le coût annuel des sinistres d'un contrat. La <b>prime pure</b> <i>(pure premium)</i> est son
+          espérance. Si au plus un sinistre peut survenir dans l'année, de coût $c_k$ avec probabilité $p_k$ :
+      - formule: |
+          \Pi = \mathbb{E}[S] = \sum_k p_k\,c_k
+      - p: >-
+          Avec une franchise $d$, l'assureur ne paie que la part du sinistre qui dépasse $d$, et rien si le sinistre
+          est plus petit. La prime commerciale <i>(gross premium)</i> ajoute les <b>chargements</b> <i>(loadings)</i>
+          pour les frais et la marge. S'ils représentent une part $\theta$ de la prime commerciale $P$ :
+      - formule: |
+          \begin{gathered}
+          \text{paiement} = (X - d)_+ = \max(X - d,\, 0) \\[6pt]
+          P = \Pi + \theta P \;\Longleftrightarrow\; P = \frac{\Pi}{1 - \theta}
+          \end{gathered}
+      - note: >-
+          La prime pure ne protège pas l'assureur d'une mauvaise année ; c'est la <b>mutualisation</b>
+          <i>(risk pooling)</i> qui le fait. Sur $n$ contrats indépendants, le coût moyen par contrat se rapproche
+          de $\mathbb{E}[S]$ quand $n$ grandit (loi des grands nombres). Tu le vérifieras en A2.
+      - sources:
+          - {titre: "Klugman, Panjer et Willmot, Loss Models, chap. 3 et 8", detail: "Prime pure, franchises et modifications de la couverture"}
+          - {titre: "SOA, examen P (Probability)", url: "https://www.soa.org/education/exam-req/edu-exam-p-detail/", detail: "Espérance d'un sinistre, franchises : questions de type examen"}
+          - {titre: "Institut canadien des actuaires", url: "https://www.cia-ica.ca/", detail: "Le titre d'actuaire au Canada (FICA) et les normes de pratique"}
+
+  - type: quiz
+    titre: "Vérifie"
+    minutes: 3
+    intro: "Quatre questions. Réponds sans relire le rappel."
+    questions:
+      - q: "Qu'est-ce que la prime pure d'un contrat ?"
+        options: ["Le prix payé par l'assuré", "Le coût moyen des sinistres du contrat, sans frais ni marge", "Le montant du plus gros sinistre possible"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            La prime pure est l'espérance du coût annuel des sinistres d'un contrat. Elle ne contient ni les frais ni la marge de l'assureur.
+          formule: |-
+            \Pi = \mathbb{E}[S]
+          exemple: >-
+            Un risque de 2 % de coûter 600 € a une prime pure de $0{,}02 \times 600 = 12$ €.
+          piege: >-
+            Le prix payé par l'assuré est la prime commerciale, plus élevée. Le pire sinistre sert au plafond et au capital, pas à la prime pure.
+      - q: "Un vélo a 5 % de chances par an d'être volé ; il vaut 400 €. Quelle est la prime pure ?"
+        options: ["20 €", "400 €", "380 €"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Avec un seul sinistre possible, la prime pure est la probabilité multipliée par le coût.
+          formule: |-
+            \Pi = p \times c
+          exemple: >-
+            $0{,}05 \times 400 = 20$ €.
+          piege: >-
+            400 € est le coût si le vol arrive, pas son coût moyen. 380 € n'a aucun sens : on ne retranche pas la probabilité.
+      - q: "Avec une franchise de 100 €, combien l'assureur paie-t-il pour un sinistre de 80 € ?"
+        options: ["0 €", "80 €", "-20 €"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            L'assureur paie la part du sinistre qui dépasse la franchise, et jamais un montant négatif.
+          formule: |-
+            (X - d)_+ = \max(X - d,\, 0)
+          exemple: >-
+            $\max(80 - 100,\, 0) = 0$ € ; pour un sinistre de 250 €, $\max(250 - 100,\, 0) = 150$ €.
+          piege: >-
+            -20 € voudrait dire que l'assuré rembourse l'assureur. 80 € oublie la franchise.
+      - q: "Prime pure 30 €, chargements égaux à 25 % de la prime commerciale. Que vaut la prime commerciale ?"
+        options: ["37,50 €", "40 €", "30,75 €"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Quand les chargements sont une part de la prime commerciale, la prime pure en est la part restante.
+          formule: |-
+            P = \frac{\Pi}{1 - \theta}
+          exemple: >-
+            $P = 30 / 0{,}75 = 40$ € : les chargements valent $0{,}25 \times 40 = 10$ €, et $40 - 10 = 30$ €.
+          piege: >-
+            37,50 € applique 25 % à la prime pure, $30 \times 1{,}25$ : les chargements ne feraient alors que 20 % de la prime commerciale.
+
+  - type: calcul
+    titre: "À la main"
+    minutes: 4
+    intro: >-
+      Un assureur fictif couvre des smartphones pour un an. Au plus un sinistre par an. Calcule, puis saisis tes résultats en euros.
+      Franchise : 50 €. Chargements : 20 % de la prime commerciale. Portefeuille : 2 000 contrats.
+      $\Pi$ : prime pure sans franchise ; $\Pi_{50}$ : prime pure avec la franchise ; $P$ : prime commerciale avec la franchise.
+    donnees:
+      entetes: ['Sinistre', 'Écran cassé', 'Vol ou perte totale']
+      lignes: [['$p_k$', '6 %', '2 %'], ['$c_k$ (€)', '150', '600']]
+    champs:
+      - {cle: pure, libelle: '$\Pi$', valeur: 21.0, tolerance: 0.005}
+      - {cle: franchise, libelle: '$\Pi_{50}$', valeur: 17.0, tolerance: 0.005}
+      - {cle: commerciale, libelle: '$P$', valeur: 21.25, tolerance: 0.005}
+      - {cle: portefeuille, libelle: '$2\,000 \times \Pi_{50}$', valeur: 34000.0, tolerance: 0.5}
+    solution: |
+      Sans franchise : $0{,}06 \times 150 + 0{,}02 \times 600 = 9 + 12 = 21$ €.
+      Avec franchise : $0{,}06 \times 100 + 0{,}02 \times 550 = 6 + 11 = 17$ €. $\quad$ Prime commerciale : $17 / 0{,}80 = 21{,}25$ €.
+      Portefeuille : $2\,000 \times 17 = 34\,000$ € de sinistres attendus.
+
+  - type: code
+    titre: "À toi de coder"
+    minutes: 6
+    intro: "Écris le corps des trois fonctions, sans IA. Les tests doivent tous passer."
+    fichier: exercices/a0/s01_prime.py
+    depart: |
+      def pure_premium(probabilities, amounts):
+          """Expected annual claim cost: sum of p_k * c_k (at most one claim a year)."""
+          raise NotImplementedError
+
+      def pay_after_deductible(amount, deductible):
+          """Amount paid by the insurer for one claim: max(amount - deductible, 0)."""
+          raise NotImplementedError
+
+      def gross_premium(pure, loading):
+          """Gross premium P when loadings are a share `loading` of P: pure / (1 - loading)."""
+          raise NotImplementedError
+    tests:
+      - {nom: 'La prime pure du smartphone vaut 21 €', expr: "abs(pure_premium([0.06, 0.02], [150, 600]) - 21) < 1e-9"}
+      - {nom: 'La franchise ne donne jamais un paiement négatif', expr: "pay_after_deductible(150, 50) == 100 and pay_after_deductible(30, 50) == 0"}
+      - {nom: 'Avec une franchise de 50 €, la prime pure vaut 17 €', expr: "abs(pure_premium([0.06, 0.02], [pay_after_deductible(150, 50), pay_after_deductible(600, 50)]) - 17) < 1e-9"}
+      - {nom: 'Avec 20 % de chargements, la prime commerciale vaut 21,25 €', expr: "abs(gross_premium(17, 0.20) - 21.25) < 1e-9"}
+
+  - type: vocabulaire
+    titre: "Vocabulary"
+    minutes: 1
+    intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
+    cartes:
+      - ["Actuaire", "actuary", "As an actuary, I put a price on risks that have not happened yet."]
+      - ["Sinistre", "claim", "Claim frequency and claim severity drive the pure premium."]
+      - ["Prime pure", "pure premium, expected loss", "The pure premium is the expected annual claim cost of a policy."]
+      - ["Prime commerciale", "gross premium", "The gross premium adds expense and profit loadings to the pure premium."]
+      - ["Franchise", "deductible", "A 50-dollar deductible removes small claims and lowers the premium."]
+      - ["Chargement", "loading", "Our loadings cover acquisition costs, administration and a profit margin."]
+      - ["Mutualisation", "risk pooling", "Risk pooling makes the average cost per policy predictable."]

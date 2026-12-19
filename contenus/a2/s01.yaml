@@ -8,11 +8,9 @@ duree: 30
 
 actu_basics:
   episode: "A2 · Probability for insurance"
-  statut: "A0.01 publiée en anglais"
+  statut: "vidéo manga à venir (Parcours actuariel)"
   accroche_fr: "Un sinistre vient d'arriver : quelle chance que ce soit un jeune conducteur ?"
   accroche_en: "A claim has just come in: what are the odds it is a young driver?"
-  videos:
-    - {id: GEJvRrnJLk8, langue: en, titre: "Actuaries: how maths helps make decisions under risk", duree: "6:55"}
 
 fiche:
   statut: prete
